@@ -262,11 +262,11 @@ svg { flex: none; }
   width: min(520px, calc(100% - 24px)); display: flex; gap: 10px; align-items: center;
 }
 .tabs {
-  flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); height: 68px; padding: 4px; border-radius: 34px;
+  flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 68px; padding: 4px; border-radius: 34px;
   background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
   border: 1px solid var(--glass-b); box-shadow: var(--shadow);
 }
-.tab-b { white-space: nowrap; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border: 0; background: none; border-radius: 30px; font-size: 14px; color: var(--text); min-width: 0; }
+.tab-b { position: relative; white-space: nowrap; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border: 0; background: none; border-radius: 30px; font-size: 14px; color: var(--text); min-width: 0; }
 .tab-b svg { width: 24px; height: 24px; }
 .tab-b[aria-pressed="true"] { background: var(--tab-on); color: var(--blue); font-weight: 700; }
 .tab-s {
@@ -392,11 +392,66 @@ svg { flex: none; }
 :root[data-theme="dark"] .toast { background: #3A3A3C; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .toast { background: #3A3A3C; } }
 
+
+/* ---------- じぶん（応募書類と面接の素材）と、会社ごとの応募書類（v7） ---------- */
+.jb-ic { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: #fff; flex: none; }
+.jb-ic svg { width: 19px; height: 19px; }
+.jb-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 0; border: 0; border-top: 1px solid var(--sep); background: none; text-align: left; color: var(--text); font: inherit; }
+.jb-row:first-child { border-top: 0; }
+.jb-row .nm { flex: 1; min-width: 0; }
+.jb-row b { display: block; font-size: 17px; line-height: 1.35; }
+.jb-row small { display: block; font-size: 15px; color: var(--sub); line-height: 1.4; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.jb-chev { width: 14px; height: 14px; color: var(--line); flex: none; }
+.jb-todo { flex: none; font-size: 14px; font-weight: 700; color: var(--orange); background: var(--orange-tint); border-radius: 8px; padding: 3px 8px; white-space: nowrap; }
+.jb-lock { display: flex; gap: 8px; align-items: center; margin: 10px 16px 14px; padding: 12px 14px; border-radius: 14px; background: var(--card); font-size: 15px; color: var(--sub); }
+.jb-lock svg { width: 18px; height: 18px; flex: none; color: var(--green); }
+.jb-back { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: 4px 0 0 8px; padding: 0 12px; border: 0; background: none; color: var(--blue); font-size: 17px; }
+.jb-back svg { width: 14px; height: 14px; transform: rotate(180deg); }
+.jb-title { padding-top: 0; }
+.jb-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 20px 6px; font-size: 20px; font-weight: 700; line-height: 1.35; }
+.jb-blk { margin: 0 16px 12px; background: var(--card); border-radius: 18px; padding: 14px 16px 6px; }
+.jb-p { font-size: 17px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.jb-list { padding-left: 1.4em; font-size: 17px; line-height: 1.55; }
+.jb-list li { overflow-wrap: anywhere; }
+.jb-list li + li { margin-top: 6px; }
+.jb-facts .drow:first-child { border-top: 0; padding-top: 0; }
+.jb-card-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.jb-card-h b { font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; }
+.jb-dl dt { font-size: 15px; font-weight: 700; color: var(--sub); margin-top: 10px; }
+.jb-dl dd { font-size: 17px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.jb-miss { color: var(--orange); font-weight: 700; }
+.jb-edit { display: flex; justify-content: flex-end; }
+.jb-edit .link, .jb-h .link { min-width: 64px; }
+.jb-addcard { display: flex; width: calc(100% - 32px); margin: 0 16px 14px; min-height: 48px; }
+.jb-hit { display: block; margin-top: 2px; }
+.sr-add { width: 100%; margin-top: 10px; min-height: 48px; }
+.sr-co { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.sr-co b { font-size: 17px; }
+.sr-note { font-size: 15px; color: var(--sub); margin-top: 8px; overflow-wrap: anywhere; }
+.sr-body { font-size: 17px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sr-count { font-size: 15px; color: var(--sub); text-align: right; margin-top: 6px; }
+.sr-acts { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+.sr-acts .primary, .sr-acts .ghost { width: 100%; min-height: 50px; }
+.fact-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px; margin-top: 10px; }
+.fact-row input, .fact-row textarea { display: block; width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--field); font-size: 17px; color: var(--text); }
+.fact-row textarea { min-height: 48px; resize: vertical; line-height: 1.5; }
+.chk { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 10px; font-size: 17px; }
+.chk input { width: 22px; height: 22px; accent-color: var(--bluebtn); }
+.blk-kind { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.blk-kind button { min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--field); color: var(--text); font-size: 16px; font-weight: 700; }
+.blk-kind button[aria-pressed="true"] { border-color: var(--bluebtn); background: var(--tint); color: var(--blue); }
+@media (max-width: 389px) {
+  .tabbar { width: calc(100% - 16px); gap: 6px; }
+  .tab-s { width: 58px; height: 58px; }
+  .tab-b { letter-spacing: -.03em; }
+}
 @media (max-width: 359px) {
   .tab-s { width: 58px; height: 58px; }
   .tabs { height: 62px; }
   .tab-b { font-size: 14px; letter-spacing: -.02em; }
   .tabbar { width: calc(100% - 12px); gap: 6px; }
+  .tab-b span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tab-b svg { width: 26px; height: 26px; }
 }
 @media (min-width: 720px) {
   .lt { font-size: 38px; }
@@ -436,6 +491,7 @@ svg { flex: none; }
   <div class="addmenu" id="addmenu" role="menu" hidden>
     <button type="button" role="menuitem" data-new-app><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>応募を記録する</button>
     <button type="button" role="menuitem" data-new-job><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 3h6V5H9z"/></svg>求人を足す</button>
+    <button type="button" role="menuitem" data-newsr=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>応募書類を足す</button>
   </div>
 </header>
 
@@ -444,7 +500,7 @@ svg { flex: none; }
   <p class="status" id="status" role="status" hidden></p>
   <div class="searchbar" id="searchbar" hidden>
     <h1 class="lt">さがす</h1>
-    <label class="sfield" for="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="会社名・職種・求人番号" autocomplete="off" enterkeyhint="search" aria-label="会社名・職種・求人番号で探す"></label>
+    <label class="sfield" for="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="会社名・職種・求人番号・言葉" autocomplete="off" enterkeyhint="search" aria-label="会社名・職種・求人番号で探す"></label>
   </div>
   <section id="list" aria-label="一覧"></section>
 </main>
@@ -461,6 +517,7 @@ svg { flex: none; }
     <button type="button" class="tab-b" id="v-kyujin" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 3h6V5H9z"/></svg><span>求人</span></button>
     <button type="button" class="tab-b" id="v-oubo" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="3"/><path d="M5 6.5h14V8H5zM7 4h10v1.5H7z"/></svg><span>応募</span></button>
     <button type="button" class="tab-b" id="v-kore" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg><span>これまで</span></button>
+    <button type="button" class="tab-b" id="v-jibun" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"/></svg><span>じぶん</span></button>
   </div>
   <button type="button" class="tab-s" id="v-sagasu" aria-pressed="false" aria-label="さがす"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
 </nav>
@@ -493,6 +550,7 @@ svg { flex: none; }
       <h2 id="app-title">応募の記録</h2>
       <button type="button" class="ghost" data-close>閉じる</button>
     </div>
+    <div id="app-docs"></div>
     <div class="fgroup">
       <label class="field" for="f-status"><span>選考状況</span><select id="f-status"></select></label>
       <label class="field" for="f-next"><span>次にすること</span><input id="f-next" maxlength="200" autocomplete="off"></label>
@@ -593,7 +651,7 @@ svg { flex: none; }
     <button type="button" class="primary" id="restore-run" hidden>読み込む</button>
     <section class="set-sec">
       <h3>バックアップを保存</h3>
-      <p class="hint">応募の記録・求人・会社のロゴを、1つのファイル（.json）にまとめて保存します。自分の端末に置き、GitHubなど人から見える場所には置かないでください。</p>
+      <p class="hint">応募の記録・求人・会社のロゴ・じぶんの素材・応募書類を、1つのファイル（.json）にまとめて保存します。障害や通院のことも入るので、自分の端末に置き、GitHubなど人から見える場所には置かないでください。</p>
       <button type="button" class="ghost" id="backup-save">バックアップを保存</button>
     </section>
     <section class="set-sec">
@@ -607,6 +665,50 @@ svg { flex: none; }
     <section class="set-sec">
       <button type="button" class="ghost" id="logout">ログアウト</button>
     </section>
+  </div>
+</section>
+
+
+<!-- じぶん：素材を書き換える -->
+<section class="sheet tall" id="blksheet" role="dialog" aria-modal="true" aria-labelledby="blk-title" hidden>
+  <form class="sheet-inner" id="blk-form" novalidate>
+    <div class="sheet-head">
+      <h2 id="blk-title">書き換える</h2>
+      <button type="button" class="ghost" data-close>閉じる</button>
+    </div>
+    <div class="fgroup" id="blk-fields"></div>
+    <p class="form-msg" id="blk-msg" role="alert"></p>
+    <div class="sheet-actions">
+      <button type="button" class="link danger-link" id="blk-del">この部分を消す</button>
+      <button type="submit" class="primary" id="blk-save">保存</button>
+    </div>
+  </form>
+</section>
+
+<!-- 会社ごとの応募書類 -->
+<section class="sheet tall" id="srsheet" role="dialog" aria-modal="true" aria-labelledby="sr-title" hidden>
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2 id="sr-title">応募書類</h2>
+      <button type="button" class="ghost" data-close>閉じる</button>
+    </div>
+    <div id="sr-view"></div>
+    <form id="sr-form" novalidate hidden>
+      <div class="fgroup">
+        <label class="field" for="s-company"><span>会社</span><input id="s-company" maxlength="80" list="s-co-list" autocomplete="off"></label>
+        <datalist id="s-co-list"></datalist>
+        <label class="field" for="s-title"><span>書類の名前</span><input id="s-title" maxlength="40" list="s-title-list" autocomplete="off"></label>
+        <datalist id="s-title-list"><option value="志望動機"></option><option value="本人希望記入欄"></option><option value="応募メールの文面"></option><option value="自己PR"></option><option value="面接の準備"></option><option value="説明会のまとめ"></option></datalist>
+        <label class="field" for="s-note"><span>メモ（どの書類の欄か、日付など）</span><input id="s-note" maxlength="120" autocomplete="off"></label>
+        <label class="field" for="s-body"><span>本文</span><textarea id="s-body" maxlength="6000" rows="12"></textarea></label>
+        <p class="sr-count" id="s-count" aria-live="polite"></p>
+      </div>
+      <p class="form-msg" id="sr-msg" role="alert"></p>
+      <div class="sheet-actions">
+        <button type="button" class="link danger-link" id="sr-del">この書類を消す</button>
+        <button type="submit" class="primary" id="sr-save">保存</button>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -641,9 +743,16 @@ import { firebaseConfig } from "./config.js";
     logos: {},
     pick: [],
     detail: null,
-    q: ""
+    q: "",
+    jibun: [],
+    jbLoaded: false,
+    shorui: [],
+    sec: null,
+    blk: null,
+    sr: null,
+    srBack: null
   };
-  var VIEWS = ["ima", "kyujin", "oubo", "kore", "sagasu"];
+  var VIEWS = ["ima", "kyujin", "oubo", "kore", "jibun", "sagasu"];
   var db = null;
   var auth = null;
   var slowTimer = null;
@@ -807,7 +916,7 @@ import { firebaseConfig } from "./config.js";
   function coKey(name) {
     var t = String(name || "");
     try { t = t.normalize("NFKC"); } catch (e) { /* ignore */ }
-    t = t.toLowerCase().replace(/株式会社|有限会社|合同会社|一般社団法人|一般財団法人|公益財団法人|公益社団法人|社会福祉法人|医療法人|\(株\)|\(有\)/g, "");
+    t = t.toLowerCase().replace(/株式会社|有限会社|合同会社|学校法人|一般社団法人|一般財団法人|公益財団法人|公益社団法人|社会福祉法人|医療法人|\(株\)|\(有\)/g, "");
     t = t.replace(/[\s.,，、。・･"'“”‘’()（）\[\]「」『』【】\/／:：;；!?！？&＆~〜]/g, "");
     return t.slice(0, 60);
   }
@@ -848,12 +957,12 @@ import { firebaseConfig } from "./config.js";
     return !e ? "" : e.logo || "https://" + e.site;
   }
   function initialOf(name) {
-    var t = String(name || "").replace(/株式会社|有限会社|合同会社|一般社団法人|公益財団法人|社会福祉法人|医療法人|\(株\)|（株）/g, "").trim();
+    var t = String(name || "").replace(/株式会社|有限会社|合同会社|学校法人|一般社団法人|公益財団法人|社会福祉法人|医療法人|\(株\)|（株）/g, "").trim();
     var m = /[A-Za-z0-9぀-ヿ一-鿿Ａ-Ｚａ-ｚ]/.exec(t);
     return m ? m[0].toUpperCase() : "?";
   }
   function dispName(name) {
-    var t = String(name || "").replace(/株式会社|有限会社|合同会社|（株）|\(株\)/g, "").replace(/\s+/g, " ").trim();
+    var t = String(name || "").replace(/株式会社|有限会社|合同会社|学校法人|（株）|\(株\)/g, "").replace(/\s+/g, " ").trim();
     return t || String(name || "");
   }
   function avColor(name) {
@@ -867,8 +976,398 @@ import { firebaseConfig } from "./config.js";
       (src && !FAILED[src] ? '<img src="' + esc(src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" decoding="async">' : "") + "</span>";
   }
 
+
+  /* ---------- じぶん（応募書類と面接の素材）：v7 ---------- */
+  // 7つの素材は Firestore の jibun/{id}、会社ごとの応募書類は shorui/{id}（どちらも kaji/shukatsu の下＝りょうさんだけ）
+  var MISS = "（書き足す）";
+  var JB_ICONS = {
+    person: ICON.person,
+    book: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5zM19 4h-4a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h4z"/></svg>',
+    bag: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 3h6V5H9z"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>',
+    star: ICON.star,
+    chat: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>',
+    pen: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 20l1-5L15.5 4.5a2.1 2.1 0 0 1 3 3L8 18z"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V8h4.5z"/></svg>'
+  };
+  var JB_COLORS = { blue: "#0062CC", purple: "#7B3FC6", orange: "#B8470A", green: "#1E7A34", brown: "#9A5B00", teal: "#0A7884", gray: "#5B6472" };
+  var LOCK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
+  function chevHTML() { return '<svg class="jb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; }
+  function txt(v, max) { return typeof v === "string" ? v.replace(/\r\n?/g, "\n").trim().slice(0, max) : ""; }
+  function arr(v) { return Array.isArray(v) ? v : []; }
+  function cleanBlock(b) {
+    b = obj(b);
+    if (b.type === "h") { var h = txt(b.text, 60); return h ? { type: "h", text: h } : null; }
+    if (b.type === "p") { var p = txt(b.text, 2000); return p ? { type: "p", text: p } : null; }
+    if (b.type === "list") {
+      var items = arr(b.items).slice(0, 60).map(function (x) { return txt(x, 600); }).filter(Boolean);
+      return items.length ? { type: "list", ordered: !!b.ordered, items: items } : null;
+    }
+    if (b.type === "facts") {
+      var rows = arr(b.rows).slice(0, 40).map(function (r) { r = obj(r); return { k: txt(r.k, 40), v: txt(r.v, 600) }; }).filter(function (r) { return r.k || r.v; });
+      return rows.length ? { type: "facts", rows: rows } : null;
+    }
+    if (b.type === "cards") {
+      var fields = arr(b.fields).slice(0, 6).map(function (f) { return txt(f, 30) || "内容"; });
+      var cards = arr(b.items).slice(0, 60).map(function (c) {
+        c = obj(c);
+        var vals = arr(c.vals);
+        return { title: txt(c.title, 120), vals: fields.map(function (_, i) { return txt(vals[i], 1500); }) };
+      }).filter(function (c) { return c.title || c.vals.some(Boolean); });
+      return { type: "cards", label: txt(b.label, 20), fields: fields, items: cards };
+    }
+    return null;
+  }
+  function cleanSection(id, v) {
+    v = obj(v);
+    return {
+      id: id, title: txt(v.title, 40), sub: txt(v.sub, 80), order: Number(v.order) || 99,
+      icon: JB_ICONS[v.icon] ? v.icon : "doc", color: JB_COLORS[v.color] ? v.color : "gray",
+      blocks: arr(v.blocks).slice(0, 80).map(cleanBlock).filter(Boolean), updatedAt: Number(v.updatedAt) || 0
+    };
+  }
+  function cleanShorui(id, v) {
+    v = obj(v);
+    return { id: id, company: txt(v.company, 80), title: txt(v.title, 40), note: txt(v.note, 120), body: txt(v.body, 6000), order: Number(v.order) || 99, createdAt: Number(v.createdAt) || 0, updatedAt: Number(v.updatedAt) || 0 };
+  }
+  function secData(sec) { return { title: sec.title, sub: sec.sub, order: sec.order, icon: sec.icon, color: sec.color, blocks: sec.blocks, updatedAt: Date.now() }; }
+  function isMiss(t) { return !t || t.indexOf(MISS) >= 0; }
+  // 「書き足す」の数：空いている所のあるカード・行・項目を1つと数える
+  function missCount(sec) {
+    var n = 0;
+    sec.blocks.forEach(function (b) {
+      if (b.type === "cards") b.items.forEach(function (c) { if (isMiss(c.title) || c.vals.some(isMiss)) n++; });
+      else if (b.type === "facts") b.rows.forEach(function (r) { if (isMiss(r.v)) n++; });
+      else if (b.type === "list") b.items.forEach(function (x) { if (x.indexOf(MISS) >= 0) n++; });
+      else if (b.type === "p" && b.text.indexOf(MISS) >= 0) n++;
+    });
+    return n;
+  }
+  function hl(t) { return esc(t).split(MISS).join('<span class="jb-miss">' + MISS + "</span>"); }
+  function valHTML(t) { return t ? hl(t) : '<span class="jb-miss">' + MISS + "</span>"; }
+  function jbIcon(icon, color) { return '<span class="jb-ic" style="background:' + JB_COLORS[color] + '">' + JB_ICONS[icon] + "</span>"; }
+  function secText(sec) {
+    var out = [sec.title, sec.sub];
+    sec.blocks.forEach(function (b) {
+      if (b.type === "h" || b.type === "p") out.push(b.text);
+      else if (b.type === "list") out.push(b.items.join("\n"));
+      else if (b.type === "facts") b.rows.forEach(function (r) { out.push(r.k + " " + r.v); });
+      else if (b.type === "cards") b.items.forEach(function (c) { out.push(c.title); out.push(c.vals.join("\n")); });
+    });
+    return out.join("\n");
+  }
+  function snippet(t, i, len) {
+    if (i < 0) return "";
+    var a = Math.max(0, i - 12), b = Math.min(t.length, i + (len || 0) + 30);
+    return (a > 0 ? "…" : "") + t.slice(a, b).replace(/\s+/g, " ") + (b < t.length ? "…" : "");
+  }
+  function secRowHTML(sec, snip) {
+    var n = missCount(sec);
+    return '<button type="button" class="jb-row" data-sec="' + esc(sec.id) + '">' + jbIcon(sec.icon, sec.color) +
+      '<span class="nm"><b>' + esc(sec.title) + "</b>" + (snip ? '<small class="jb-hit">' + esc(snip) + "</small>" : sec.sub ? "<small>" + esc(sec.sub) + "</small>" : "") + "</span>" +
+      (n && !snip ? '<span class="jb-todo">書き足す ' + n + "</span>" : "") + chevHTML() + "</button>";
+  }
+  function shoruiFor(company) {
+    var k = coKey(company);
+    return S.shorui.filter(function (s) { return coKey(s.company) === k; }).sort(function (a, b) { return a.order - b.order || a.createdAt - b.createdAt || (a.id < b.id ? -1 : 1); });
+  }
+  function shoruiCompanies() {
+    var map = {}, out = [];
+    S.shorui.forEach(function (s) {
+      var k = coKey(s.company);
+      if (!map[k]) { map[k] = { key: k, company: s.company, list: [] }; out.push(map[k]); }
+      map[k].list.push(s);
+    });
+    return out.sort(function (a, b) { return dispName(a.company).localeCompare(dispName(b.company), "ja"); });
+  }
+  function srRowHTML(s, snip) {
+    var sub = snip || s.note || s.body.slice(0, 40);
+    return '<button type="button" class="jb-row" data-sr="' + esc(s.id) + '">' + jbIcon("doc", "orange") +
+      '<span class="nm"><b>' + esc(s.title || "書類") + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span>" + chevHTML() + "</button>";
+  }
+  function bodyCount(t) { return String(t || "").replace(/\n/g, "").length; }
+  function renderJibun(el) {
+    if (S.sec) {
+      var sec = findBy(S.jibun, S.sec);
+      if (sec) { renderSection(el, sec); return; }
+      if (S.jbLoaded) S.sec = null;
+    }
+    var html = '<p class="eyebrow">応募書類と面接の素材</p><h1 class="lt">じぶん</h1>';
+    if (!S.jbLoaded && !S.jibun.length) html += quietHTML(S.listenErr || S.denied ? "" : "読み込み中…");
+    else if (!S.jibun.length && !S.shorui.length) {
+      html += '<div class="empty"><p>まだ素材が入っていません。</p><p>チャットでもらった読み込み用のファイル（shukatsu-jibun-….json）を、右上の 設定 ›「ファイルを選ぶ」で読み込んでください。</p></div>';
+    } else {
+      if (S.jibun.length) html += '<div class="group">' + S.jibun.map(function (x) { return secRowHTML(x); }).join("") + "</div>";
+      var cos = shoruiCompanies();
+      if (cos.length) {
+        html += '<h2 class="sec-h">会社ごとの応募書類<span class="n">' + cos.length + "社</span></h2>" + '<div class="group">' + cos.map(function (c) {
+          return '<button type="button" class="jb-row" data-srco="' + esc(c.key) + '">' + logoHTML(c.company, "s") +
+            '<span class="nm"><b>' + esc(dispName(c.company)) + "</b><small>" + esc(c.list.map(function (x) { return x.title; }).join("、")) + "</small></span>" + chevHTML() + "</button>";
+        }).join("") + "</div>";
+      }
+    }
+    if (writable()) html += '<div style="height:12px"></div><button type="button" class="addbtn" data-newsr="">' + ICON.plus + "応募書類を足す</button>";
+    html += '<p class="jb-lock">' + LOCK + "りょうさんのアカウントだけが見られます</p>";
+    el.innerHTML = html;
+  }
+  function editBtn(attr, what) {
+    return writable() ? '<div class="jb-edit"><button type="button" class="link" ' + attr + ' aria-label="' + esc(what) + 'を直す">直す</button></div>' : "";
+  }
+  function renderSection(el, sec) {
+    var html = '<button type="button" class="jb-back" data-sec="">' + ICON.chev + "じぶん</button>" +
+      '<h1 class="lt jb-title">' + esc(sec.title) + "</h1>" + (sec.sub ? '<p class="lt-sub">' + esc(sec.sub) + "</p>" : "");
+    sec.blocks.forEach(function (b, i) {
+      var at = 'data-blk="' + i + '"';
+      if (b.type === "h") {
+        html += '<h2 class="jb-h"><span>' + hl(b.text) + "</span>" + (writable() ? '<button type="button" class="link" ' + at + ' aria-label="見出し「' + esc(b.text) + '」を直す">直す</button>' : "") + "</h2>";
+      } else if (b.type === "p") {
+        html += '<div class="jb-blk"><p class="jb-p">' + hl(b.text) + "</p>" + editBtn(at, "この文") + "</div>";
+      } else if (b.type === "list") {
+        var tag = b.ordered ? "ol" : "ul";
+        html += '<div class="jb-blk"><' + tag + ' class="jb-list">' + b.items.map(function (x) { return "<li>" + hl(x) + "</li>"; }).join("") + "</" + tag + ">" + editBtn(at, "この箇条書き") + "</div>";
+      } else if (b.type === "facts") {
+        html += '<div class="jb-blk jb-facts"><dl>' + b.rows.map(function (r) { return '<div class="drow"><dt>' + esc(r.k) + "</dt><dd>" + valHTML(r.v) + "</dd></div>"; }).join("") + "</dl>" + editBtn(at, "この表") + "</div>";
+      } else if (b.type === "cards") {
+        b.items.forEach(function (c, ci) {
+          var miss = isMiss(c.title) || c.vals.some(isMiss);
+          html += '<section class="jb-blk"><div class="jb-card-h"><b>' + valHTML(c.title) + "</b>" + (miss ? '<span class="jb-todo">書き足す</span>' : "") + "</div>" +
+            '<dl class="jb-dl">' + b.fields.map(function (f, fi) { return "<dt>" + esc(f) + "</dt><dd>" + valHTML(c.vals[fi]) + "</dd>"; }).join("") + "</dl>" +
+            editBtn('data-blk="' + i + '" data-card="' + ci + '"', "「" + (c.title || "カード") + "」") + "</section>";
+        });
+        if (writable()) html += '<button type="button" class="ghost jb-addcard" data-blk="' + i + '" data-card="new">' + esc((b.label || "カード") + "を足す") + "</button>";
+      }
+    });
+    if (!sec.blocks.length) html += quietHTML("まだ何も入っていません。");
+    if (writable()) html += '<div style="height:6px"></div><button type="button" class="addbtn" data-addblk="1">' + ICON.plus + "書き足す（見出し・文・箇条書き）</button>";
+    el.innerHTML = html;
+  }
+  function setSec(id) {
+    S.sec = id || null;
+    S.view = "jibun";
+    try { history.replaceState(null, "", "#" + (S.sec ? "jibun-" + S.sec : "jibun")); } catch (e) { /* ignore */ }
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  /* 素材を書き換えるシート */
+  var BLK_KINDS = [["h", "見出し"], ["p", "文"], ["list", "箇条書き"]];
+  function blkField(label, id, tag, val) {
+    return '<label class="field" for="' + id + '"><span>' + esc(label) + "</span>" + (tag === "input" ? '<input id="' + id + '" maxlength="120" autocomplete="off">' : '<textarea id="' + id + '" rows="6"></textarea>') + "</label>";
+  }
+  function factRowHTML(i) {
+    return '<div class="fact-row"><input class="b-k" maxlength="40" aria-label="' + (i + 1) + '行目の見出し" autocomplete="off"><textarea class="b-v" rows="1" aria-label="' + (i + 1) + '行目の中身"></textarea></div>';
+  }
+  function openBlk(idx, card) {
+    var sec = findBy(S.jibun, S.sec);
+    if (!sec || !writable()) return;
+    var isNew = idx === "new";
+    var b = isNew ? null : sec.blocks[+idx];
+    if (!isNew && !b) return;
+    S.blk = { sec: sec.id, i: isNew ? -1 : +idx, card: card == null ? null : card, kind: isNew ? "p" : b.type };
+    S.delArm = false;
+    var f = $("blk-fields"), title = "書き換える", del = "この部分を消す";
+    if (isNew) {
+      title = "書き足す";
+      f.innerHTML = '<div class="field"><span class="lbl">種類</span><div class="blk-kind" role="group" aria-label="種類">' + BLK_KINDS.map(function (k) {
+        return '<button type="button" data-kind="' + k[0] + '" aria-pressed="' + (k[0] === "p") + '">' + k[1] + "</button>";
+      }).join("") + "</div></div>" + blkField("中身（箇条書きは1行に1つ）", "b-text", "textarea") +
+        '<label class="chk" id="b-ord-row" hidden><input type="checkbox" id="b-ordered">番号をつける</label>';
+    } else if (b.type === "h") {
+      f.innerHTML = blkField("見出し", "b-text", "input");
+      $("b-text").value = b.text;
+    } else if (b.type === "p") {
+      f.innerHTML = blkField("文", "b-text", "textarea");
+      $("b-text").value = b.text;
+      $("b-text").rows = 10;
+    } else if (b.type === "list") {
+      f.innerHTML = blkField("箇条書き（1行に1つ）", "b-text", "textarea") + '<label class="chk"><input type="checkbox" id="b-ordered">番号をつける</label>';
+      $("b-text").value = b.items.join("\n");
+      $("b-text").rows = Math.min(14, Math.max(6, b.items.length + 2));
+      $("b-ordered").checked = b.ordered;
+    } else if (b.type === "facts") {
+      f.innerHTML = '<p class="hint">左に見出し、右に中身。行を消すときは、両方を空にします。</p><div id="b-rows">' + b.rows.map(function (_, i) { return factRowHTML(i); }).join("") + "</div>" +
+        '<div class="row-btns"><button type="button" class="ghost" id="b-addrow">行を足す</button></div>';
+      var ks = f.querySelectorAll(".b-k"), vs = f.querySelectorAll(".b-v");
+      b.rows.forEach(function (r, i) { ks[i].value = r.k; vs[i].value = r.v; });
+    } else if (b.type === "cards") {
+      var c = card === "new" ? { title: "", vals: b.fields.map(function () { return ""; }) } : b.items[+card];
+      if (!c) return;
+      title = card === "new" ? (b.label || "カード") + "を足す" : "書き換える";
+      del = "このカードを消す";
+      f.innerHTML = blkField("見出し", "b-title", "input") + b.fields.map(function (fl, i) { return blkField(fl, "b-val" + i, "textarea"); }).join("") +
+        '<p class="hint">分からない所は空のままで大丈夫です（「' + MISS + "」と出ます）。</p>";
+      $("b-title").value = c.title.replace(MISS, "");
+      b.fields.forEach(function (_, i) { var v = c.vals[i] || ""; $("b-val" + i).value = v === MISS ? "" : v; $("b-val" + i).rows = 4; });
+    }
+    $("blk-title").textContent = title;
+    $("blk-del").hidden = isNew || card === "new";
+    $("blk-del").textContent = del;
+    $("blk-msg").textContent = "";
+    openSheet("blksheet");
+  }
+  function lines(t) { return String(t || "").split(/\n/).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function blkFromForm(kind, old) {
+    var t = $("b-text") ? $("b-text").value.trim() : "";
+    if (kind === "h") return t ? { type: "h", text: t.slice(0, 60) } : null;
+    if (kind === "p") return t ? { type: "p", text: t.slice(0, 2000) } : null;
+    if (kind === "list") { var it = lines(t).slice(0, 60); return it.length ? { type: "list", ordered: !!($("b-ordered") && $("b-ordered").checked), items: it } : null; }
+    if (kind === "facts") {
+      var ks = document.querySelectorAll("#b-rows .b-k"), vs = document.querySelectorAll("#b-rows .b-v"), rows = [];
+      for (var i = 0; i < ks.length; i++) { var k = ks[i].value.trim(), v = vs[i].value.trim(); if (k || v) rows.push({ k: k.slice(0, 40), v: v.slice(0, 600) }); }
+      return rows.length ? { type: "facts", rows: rows } : null;
+    }
+    return old;
+  }
+  function saveBlk(ev) {
+    ev.preventDefault();
+    var st = S.blk, sec = st && findBy(S.jibun, st.sec);
+    if (!sec || !writable()) return;
+    var blocks = JSON.parse(JSON.stringify(sec.blocks)), msg = $("blk-msg");
+    if (st.i < 0) {
+      var nb = blkFromForm(st.kind, null);
+      if (!nb) { msg.textContent = "中身を入れてください。"; return; }
+      blocks.push(nb);
+    } else if (st.card != null) {
+      var b = blocks[st.i], vals = b.fields.map(function (_, i) { return $("b-val" + i).value.trim().slice(0, 1500); }), ttl = $("b-title").value.trim().slice(0, 120);
+      if (!ttl && !vals.some(Boolean)) { msg.textContent = "見出しか中身を入れてください。"; return; }
+      var c = { title: ttl, vals: vals };
+      if (st.card === "new") b.items.push(c); else b.items[+st.card] = c;
+    } else {
+      var nb2 = blkFromForm(st.kind, blocks[st.i]);
+      if (!nb2) { msg.textContent = "中身が空です。消すときは「" + $("blk-del").textContent + "」を押してください。"; return; }
+      blocks[st.i] = nb2;
+    }
+    sec = Object.assign({}, sec, { blocks: blocks });
+    $("blk-save").disabled = true;
+    db.doc("jibun/" + sec.id).set(secData(sec)).then(function () {
+      closeSheets();
+      toast("保存しました");
+    }).catch(function (e) { msg.textContent = errorText(e); }).then(function () { $("blk-save").disabled = false; });
+  }
+  function deleteBlk() {
+    var st = S.blk, sec = st && findBy(S.jibun, st.sec);
+    if (!sec || !writable() || st.i < 0) return;
+    if (!S.delArm) { S.delArm = true; $("blk-del").textContent = "もう一度押すと消えます"; return; }
+    var blocks = JSON.parse(JSON.stringify(sec.blocks));
+    if (st.card != null) blocks[st.i].items.splice(+st.card, 1); else blocks.splice(st.i, 1);
+    sec = Object.assign({}, sec, { blocks: blocks });
+    db.doc("jibun/" + sec.id).set(secData(sec)).then(function () { closeSheets(); toast("消しました"); }).catch(function (e) { $("blk-msg").textContent = errorText(e); });
+  }
+
+  /* 会社ごとの応募書類のシート */
+  function srBackHTML() {
+    var b = S.srBack;
+    if (!b) return "";
+    var label = b.detail ? "会社の画面に戻る" : b.app ? "応募の記録に戻る" : b.co ? "この会社の書類に戻る" : "";
+    return label ? '<button type="button" class="jb-back" style="margin-left:-12px" data-srback>' + ICON.chev + esc(label) + "</button>" : "";
+  }
+  function showSrView(html, title) {
+    $("sr-title").textContent = title;
+    $("sr-view").innerHTML = html;
+    $("sr-view").hidden = false;
+    $("sr-form").hidden = true;
+  }
+  function renderSr() {
+    var st = S.sr;
+    if (!st) return;
+    if (st.mode === "co") {
+      var list = S.shorui.filter(function (s) { return coKey(s.company) === st.key; });
+      if (!list.length) { closeSheets(); return; }
+      var company = list[0].company;
+      showSrView(srBackHTML() + '<div class="sr-co">' + logoHTML(company) + "<b>" + esc(dispName(company)) + '</b></div><div class="dsec" style="margin-top:14px">' +
+        shoruiFor(company).map(function (s) { return srRowHTML(s); }).join("") + "</div>" +
+        (writable() ? '<button type="button" class="ghost sr-add" data-newsr="' + esc(company) + '">この会社の書類を足す</button>' : ""), "応募書類");
+      return;
+    }
+    var s = findBy(S.shorui, st.id);
+    if (!s) { closeSheets(); return; }
+    showSrView(srBackHTML() + '<div class="sr-co">' + logoHTML(s.company, "s") + "<b>" + esc(dispName(s.company)) + "</b></div>" +
+      (s.note ? '<p class="sr-note">' + esc(s.note) + "</p>" : "") +
+      '<div class="sr-acts"><button type="button" class="primary" data-srcopy>本文をコピー</button>' + (writable() ? '<button type="button" class="ghost" data-sredit>書き換える</button>' : "") + "</div>" +
+      '<div class="dsec"><p class="sr-body">' + esc(s.body || "（本文なし）") + '</p><p class="sr-count">' + bodyCount(s.body) + "字（改行をのぞく）</p></div>", s.title || "応募書類");
+  }
+  function openSr(st, back) {
+    S.sr = st;
+    if (back !== undefined) S.srBack = back;
+    var keepDetail = S.detail;
+    renderSr();
+    openSheet("srsheet");
+    S.detail = null;
+    if (keepDetail && !S.srBack) S.srBack = { detail: keepDetail };
+  }
+  function backFrom() {
+    if (!$("detailsheet").hidden && S.detail) return { detail: S.detail };
+    if (!$("appsheet").hidden && S.edit && S.edit.type === "app" && S.edit.id) return { app: S.edit.id };
+    if (!$("srsheet").hidden && S.sr && S.sr.mode === "co") return { co: S.sr.key };
+    return null;
+  }
+  function openSrEdit(id, company) {
+    if (!writable()) return;
+    var s = id ? findBy(S.shorui, id) : null;
+    if (id && !s) return;
+    if (!$("srsheet").hidden) { /* 同じシートの中で切り替える */ } else { S.srBack = backFrom(); openSheet("srsheet"); }
+    S.sr = { mode: "edit", id: id || null };
+    S.delArm = false;
+    $("sr-title").textContent = s ? "書き換える" : "応募書類を足す";
+    $("sr-view").hidden = true;
+    $("sr-form").hidden = false;
+    var cos = {}, opts = [];
+    S.jobs.concat(S.apps).forEach(function (x) { if (x.company && !cos[x.company]) { cos[x.company] = 1; opts.push(x.company); } });
+    $("s-co-list").innerHTML = opts.map(function (c) { return '<option value="' + esc(c) + '"></option>'; }).join("");
+    $("s-company").value = s ? s.company : company || "";
+    $("s-title").value = s ? s.title : "";
+    $("s-note").value = s ? s.note : "";
+    $("s-body").value = s ? s.body : "";
+    $("s-count").textContent = bodyCount($("s-body").value) + "字（改行をのぞく）";
+    $("sr-del").hidden = !s;
+    $("sr-del").textContent = "この書類を消す";
+    $("sr-msg").textContent = "";
+    $("srsheet").scrollTop = 0;
+  }
+  function saveSr(ev) {
+    ev.preventDefault();
+    if (!writable() || !S.sr || S.sr.mode !== "edit") return;
+    var company = $("s-company").value.trim().slice(0, 80), title = $("s-title").value.trim().slice(0, 40), msg = $("sr-msg");
+    if (!company) { msg.textContent = "会社を入れてください。"; $("s-company").focus(); return; }
+    if (!title) { msg.textContent = "書類の名前を入れてください（例：志望動機）。"; $("s-title").focus(); return; }
+    var old = S.sr.id ? findBy(S.shorui, S.sr.id) : null;
+    var id = old ? old.id : nextId(S.shorui, "S", 3);
+    var same = shoruiFor(company);
+    var data = {
+      company: company, title: title, note: $("s-note").value.trim().slice(0, 120), body: $("s-body").value.replace(/\r\n?/g, "\n").trim().slice(0, 6000),
+      order: old ? old.order : (same.length ? same[same.length - 1].order + 1 : 1), createdAt: old ? old.createdAt || Date.now() : Date.now(), updatedAt: Date.now()
+    };
+    $("sr-save").disabled = true;
+    db.doc("shorui/" + id).set(data).then(function () {
+      S.sr = { mode: "view", id: id };
+      S.shorui = S.shorui.filter(function (x) { return x.id !== id; }).concat([cleanShorui(id, data)]);
+      renderSr();
+      toast("保存しました");
+    }).catch(function (e) { msg.textContent = errorText(e); }).then(function () { $("sr-save").disabled = false; });
+  }
+  function deleteSr() {
+    var id = S.sr && S.sr.id;
+    if (!id || !writable()) return;
+    if (!S.delArm) { S.delArm = true; $("sr-del").textContent = "もう一度押すと消えます"; return; }
+    db.doc("shorui/" + id).delete().then(function () { closeSheets(); toast("消しました"); }).catch(function (e) { $("sr-msg").textContent = errorText(e); });
+  }
+  function srBack() {
+    var b = S.srBack;
+    if (!b) { closeSheets(); return; }
+    if (b.detail) { S.srBack = null; openDetail(b.detail); return; }
+    if (b.app) { S.srBack = null; openApp(b.app); return; }
+    if (b.co) { S.sr = { mode: "co", key: b.co }; S.srBack = null; renderSr(); $("srsheet").scrollTop = 0; return; }
+    closeSheets();
+  }
+  function docsBlockHTML(company, withAdd) {
+    var docs = shoruiFor(company);
+    if (!docs.length && !(withAdd && writable())) return "";
+    return '<section class="dsec"><h3>応募書類</h3>' + docs.map(function (s) { return srRowHTML(s); }).join("") +
+      (withAdd && writable() ? '<button type="button" class="ghost sr-add" data-newsr="' + esc(company) + '">書類を足す</button>' : "") + "</section>";
+  }
+
   /* ---------- 画面 ---------- */
-  var TITLES = { ima: "いま", kyujin: "求人", oubo: "応募", kore: "これまで", sagasu: "さがす" };
+  var TITLES = { ima: "いま", kyujin: "求人", oubo: "応募", kore: "これまで", jibun: "じぶん", sagasu: "さがす" };
   function renderHeader() {
     VIEWS.forEach(function (v) { $("v-" + v).setAttribute("aria-pressed", String(S.view === v)); });
     $("searchbar").hidden = S.view !== "sagasu";
@@ -1152,13 +1651,19 @@ import { firebaseConfig } from "./config.js";
   }
   function renderSagasu(el) {
     var q = coKey(S.q), raw = S.q.trim().toLowerCase();
-    if (!raw) { el.innerHTML = quietHTML("会社名・職種・求人番号で、求人と応募の記録をまとめて探せます。"); return; }
+    if (!raw) { el.innerHTML = quietHTML("会社名・職種・求人番号で、求人と応募の記録をまとめて探せます。じぶんの素材と応募書類の中の言葉でも探せます。"); return; }
     function hit(t) { t = String(t || ""); return (q && coKey(t).indexOf(q) >= 0) || t.toLowerCase().indexOf(raw) >= 0; }
     var jobs = S.jobs.filter(function (j) { return hit(j.company) || hit(j.role) || hit(j.jobNo); });
     var apps = sortApps(S.apps.filter(function (a) { return hit(a.company) || hit(a.role); }));
+    var secs = [];
+    S.jibun.forEach(function (sec) { var t = secText(sec), i = t.toLowerCase().indexOf(raw); if (i >= 0) secs.push({ sec: sec, snip: snippet(t, i, raw.length) }); });
+    var srs = [];
+    S.shorui.forEach(function (x) { var t = x.title + "\n" + x.note + "\n" + x.body, i = t.toLowerCase().indexOf(raw); if (i >= 0 || hit(x.company)) srs.push({ s: x, snip: dispName(x.company) + (i >= 0 ? "　" + snippet(t, i, raw.length) : "") }); });
+    var more = (secs.length ? '<h2 class="sec-h">じぶん<span class="n">' + secs.length + "件</span></h2><div class=\"group\">" + secs.map(function (x) { return secRowHTML(x.sec, x.snip); }).join("") + "</div>" : "") +
+      (srs.length ? '<h2 class="sec-h">応募書類<span class="n">' + srs.length + "件</span></h2><div class=\"group\">" + srs.map(function (x) { return srRowHTML(x.s, x.snip); }).join("") + "</div>" : "");
     el.innerHTML = (jobs.length ? '<h2 class="sec-h">求人<span class="n">' + jobs.length + "件</span></h2><div class=\"group\">" + jobs.map(jrHTML).join("") + "</div>" : "") +
       (apps.length ? '<h2 class="sec-h">応募の記録<span class="n">' + apps.length + "件</span></h2><div class=\"group\">" + apps.map(function (a) { return rowHTML(a, { noProg: true }); }).join("") + "</div>" : "") +
-      (!jobs.length && !apps.length ? quietHTML("見つかりませんでした。") : "");
+      more + (!jobs.length && !apps.length && !more ? quietHTML("見つかりませんでした。") : "");
   }
   function renderCmpBar() {
     var bar = $("cmpbar");
@@ -1176,17 +1681,25 @@ import { firebaseConfig } from "./config.js";
     else if (S.view === "oubo") renderOubo(el);
     else if (S.view === "kore") renderKore(el);
     else if (S.view === "sagasu") renderSagasu(el);
+    else if (S.view === "jibun") renderJibun(el);
     else renderIma(el);
     renderCmpBar();
     if (S.detail && !$("detailsheet").hidden) renderDetail(S.detail);
+    if (S.sr && S.sr.mode !== "edit" && !$("srsheet").hidden) renderSr();
   }
   function render() {
     renderHeader();
     renderStatus();
     renderList();
   }
-  function readHash() { var h = location.hash.replace("#", ""); return VIEWS.indexOf(h) >= 0 ? h : null; }
+  function readHash() {
+    var h = location.hash.replace("#", ""), m = /^jibun-([\w-]{1,40})$/.exec(h);
+    if (m) { S.sec = m[1]; return "jibun"; }
+    if (h === "jibun") S.sec = null;
+    return VIEWS.indexOf(h) >= 0 ? h : null;
+  }
   function setView(v) {
+    if (v === "jibun" && S.sec) { setSec(null); return; }
     if (S.view === v) { window.scrollTo(0, 0); return; }
     S.view = v;
     try { history.replaceState(null, "", "#" + v); } catch (e) { location.hash = v; }
@@ -1217,6 +1730,7 @@ import { firebaseConfig } from "./config.js";
         (j.url ? '<a class="ghost" href="' + esc(j.url) + '" target="_blank" rel="noopener noreferrer">' + esc(j.urlName || "掲載ページ") + "を開く</a>" : "") +
       "</div>" +
       (j.place || j.hours || j.pay || j.employ ? '<section class="dsec"><h3>仕事の条件</h3><dl>' + drow("働き方・場所", j.place) + drow("時間", j.hours) + drow("給与（額面）", j.pay) + drow("雇用", j.employ) + "</dl></section>" : "") +
+      docsBlockHTML(j.company, true) +
       (j.check ? '<section class="dsec"><h3>応募前に確かめること</h3><p class="dtext">' + esc(j.check) + "</p></section>" : "") +
       (j.memo ? '<section class="dsec"><h3>メモ</h3><p class="dtext">' + esc(j.memo) + "</p></section>" : "") +
       (kk ? '<section class="dsec"><h3>企業研究・評判</h3>' + kk + "</section>" : "") +
@@ -1255,7 +1769,7 @@ import { firebaseConfig } from "./config.js";
   }
 
   /* ---------- シート ---------- */
-  var SHEETS = ["setsheet", "appsheet", "jobsheet", "detailsheet", "cmpsheet"];
+  var SHEETS = ["setsheet", "appsheet", "jobsheet", "detailsheet", "cmpsheet", "blksheet", "srsheet"];
   function openSheet(id) {
     if ($("scrim").hidden) lastFocus = document.activeElement;
     SHEETS.forEach(function (s) { $(s).hidden = s !== id; });
@@ -1271,6 +1785,9 @@ import { firebaseConfig } from "./config.js";
     document.body.classList.remove("locked");
     S.edit = null;
     S.detail = null;
+    S.blk = null;
+    S.sr = null;
+    S.srBack = null;
     renderCmpBar();
     if (lastFocus && typeof lastFocus.focus === "function" && document.body.contains(lastFocus)) {
       try { lastFocus.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
@@ -1293,6 +1810,7 @@ import { firebaseConfig } from "./config.js";
   }
   function fillApp(a) {
     $("app-title").textContent = a.id ? a.company || "応募の記録" : "応募を記録する";
+    $("app-docs").innerHTML = a.id && a.company ? docsBlockHTML(a.company, false) : "";
     $("f-status").innerHTML = statusOptions(a.status);
     $("f-status").value = a.status;
     $("f-next").value = a.next;
@@ -1531,24 +2049,27 @@ import { firebaseConfig } from "./config.js";
   }
   function openMenu() { $("addmenu").hidden = false; $("open-add").setAttribute("aria-expanded", "true"); }
   function closeMenu() { var m = $("addmenu"); if (m && !m.hidden) { m.hidden = true; $("open-add").setAttribute("aria-expanded", "false"); } }
-  function copyText(t) {
-    function done() { toast("求人番号をコピーしました"); }
+  function copyText(t, what) {
+    function done() { toast((what || "求人番号") + "をコピーしました"); }
+    function fail() { toast("コピーできませんでした。" + (what ? what + "を長押しして選んでください" : "番号を長押しして選んでください")); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(t).then(done, function () { toast("コピーできませんでした。番号を長押しして選んでください"); });
-    } else toast("コピーできませんでした。番号を長押しして選んでください");
+      navigator.clipboard.writeText(t).then(done, fail);
+    } else fail();
   }
 
   /* ---------- 設定：バックアップ・読み込み・CSV ---------- */
-  var BACKUP_PATH = /^(?:(apps|jobs)\/[\w.~:@+-]{1,60}|meta\/logos)$/;
+  var BACKUP_PATH = /^(?:(apps|jobs|shorui)\/[\w.~:@+-]{1,60}|jibun\/[\w-]{1,40}|meta\/logos)$/;
   var pendingRestore = null;
   function summaryOf(paths) {
-    var a = 0, j = 0;
+    var a = 0, j = 0, jb = 0, sr = 0;
     var lg = false;
-    paths.forEach(function (p) { var k = p.split("/")[0]; if (k === "apps") a++; else if (k === "jobs") j++; else if (p === "meta/logos") lg = true; });
+    paths.forEach(function (p) { var k = p.split("/")[0]; if (k === "apps") a++; else if (k === "jobs") j++; else if (k === "jibun") jb++; else if (k === "shorui") sr++; else if (p === "meta/logos") lg = true; });
     var parts = [];
     if (a) parts.push("応募の記録" + a + "件");
     if (j) parts.push("求人" + j + "件");
     if (lg) parts.push("会社のロゴ");
+    if (jb) parts.push("じぶんの素材" + jb + "つ");
+    if (sr) parts.push("応募書類" + sr + "件");
     return parts.join("・") || "なし";
   }
   function stamp() { var t = new Date(); return t.getFullYear() + pad2(t.getMonth() + 1) + pad2(t.getDate()); }
@@ -1578,7 +2099,7 @@ import { firebaseConfig } from "./config.js";
     var msg = $("set-msg");
     msg.textContent = "まとめています…";
     var docs = {};
-    Promise.all(["apps", "jobs"].map(function (c) {
+    Promise.all(["apps", "jobs", "jibun", "shorui"].map(function (c) {
       return db.collection(c).get().then(function (q) { q.docs.forEach(function (d) { docs[c + "/" + d.id] = d.data(); }); });
     }).concat([db.doc("meta/logos").get().then(function (d) { if (d.exists) docs["meta/logos"] = d.data(); })])).then(function () {
       saveFile("shukatsu-backup-" + stamp() + ".json", JSON.stringify({ app: "shukatsu", version: 1, exportedAt: new Date().toISOString(), docs: docs }, null, 1));
@@ -1613,7 +2134,7 @@ import { firebaseConfig } from "./config.js";
   function existsNow(path) {
     if (path === "meta/logos") return true; // ロゴは書き足すだけなので、まだなくても入れる
     var k = path.split("/");
-    return !!findBy(k[0] === "apps" ? S.apps : S.jobs, k[1]);
+    return !!findBy(k[0] === "apps" ? S.apps : k[0] === "jobs" ? S.jobs : k[0] === "jibun" ? S.jibun : S.shorui, k[1]);
   }
   function prepareFromText(text) {
     var msg = $("set-msg"), run = $("restore-run");
@@ -1639,8 +2160,13 @@ import { firebaseConfig } from "./config.js";
       var inFile = {}, dels = [];
       items.forEach(function (x) { inFile[x.path] = true; });
       if (replace) {
-        S.apps.forEach(function (a) { if (!inFile["apps/" + a.id]) dels.push({ path: "apps/" + a.id, name: a.company }); });
-        S.jobs.forEach(function (x) { if (!inFile["jobs/" + x.id]) dels.push({ path: "jobs/" + x.id, name: x.company }); });
+        // 入れ替えるのは、ファイルに入っている種類だけ（素材だけのファイルで、応募の記録や求人を消さない）
+        var kinds = {};
+        items.forEach(function (x) { kinds[x.path.split("/")[0]] = true; });
+        if (kinds.apps) S.apps.forEach(function (a) { if (!inFile["apps/" + a.id]) dels.push({ path: "apps/" + a.id, name: a.company }); });
+        if (kinds.jobs) S.jobs.forEach(function (x) { if (!inFile["jobs/" + x.id]) dels.push({ path: "jobs/" + x.id, name: x.company }); });
+        if (kinds.jibun) S.jibun.forEach(function (x) { if (!inFile["jibun/" + x.id]) dels.push({ path: "jibun/" + x.id, name: x.title }); });
+        if (kinds.shorui) S.shorui.forEach(function (x) { if (!inFile["shorui/" + x.id]) dels.push({ path: "shorui/" + x.id, name: dispName(x.company) + "の" + x.title }); });
       }
       pendingRestore = { items: items, merge: merge, replace: replace, dels: dels.map(function (x) { return x.path; }) };
       var sum = summaryOf(items.map(function (x) { return x.path; }));
@@ -1707,6 +2233,16 @@ import { firebaseConfig } from "./config.js";
   }
   function settled() { if (loaded()) { S.slow = false; clearTimeout(slowTimer); } }
   function subscribe() {
+    db.collection("jibun").onSnapshot(function (snap) {
+      S.jibun = snap.docs.map(function (d) { return cleanSection(d.id, d.data()); }).filter(function (x) { return x.title; })
+        .sort(function (a, b) { return a.order - b.order || (a.id < b.id ? -1 : 1); });
+      if (!snap.metadata.fromCache) S.jbLoaded = true;
+      render();
+    }, function () { S.jbLoaded = true; render(); });
+    db.collection("shorui").onSnapshot(function (snap) {
+      S.shorui = snap.docs.map(function (d) { return cleanShorui(d.id, d.data()); }).filter(function (x) { return x.company && (x.title || x.body); });
+      render();
+    }, function () { /* 応募書類が読めなくても、ほかはそのまま動く */ });
     db.doc("meta/logos").onSnapshot(function (snap) {
       S.logos = snap.exists ? cleanLogos(snap.data()) : {};
       render();
@@ -1737,10 +2273,15 @@ import { firebaseConfig } from "./config.js";
 
   /* ---------- 操作 ---------- */
   VIEWS.forEach(function (v) { $("v-" + v).addEventListener("click", function () { setView(v); }); });
-  window.addEventListener("hashchange", function () { var v = readHash(); if (v && v !== S.view) { S.view = v; render(); } });
+  window.addEventListener("hashchange", function () { var v = readHash(); if (v) { S.view = v; render(); } });
   $("app-form").addEventListener("submit", saveApp);
   $("job-form").addEventListener("submit", saveJob);
   $("app-del").addEventListener("click", deleteApp);
+  $("blk-form").addEventListener("submit", saveBlk);
+  $("blk-del").addEventListener("click", deleteBlk);
+  $("sr-form").addEventListener("submit", saveSr);
+  $("sr-del").addEventListener("click", deleteSr);
+  $("s-body").addEventListener("input", function () { $("s-count").textContent = bodyCount($("s-body").value) + "字（改行をのぞく）"; });
   $("job-del").addEventListener("click", deleteJob);
   // 押したところ（一覧・くわしい画面・比べる・足すメニュー）をまとめて受ける
   document.addEventListener("click", function (e) {
@@ -1755,6 +2296,22 @@ import { firebaseConfig } from "./config.js";
     if ((t = tg.closest("[data-apply]"))) { applyFromJob(t.getAttribute("data-apply")); return; }
     if ((t = tg.closest("[data-job]"))) { openJob(t.getAttribute("data-job")); return; }
     if ((t = tg.closest("[data-copy]"))) { copyText(t.getAttribute("data-copy")); return; }
+    if ((t = tg.closest("[data-kind]")) && S.blk) {
+      S.blk.kind = t.getAttribute("data-kind");
+      document.querySelectorAll("#blk-fields [data-kind]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === t)); });
+      $("b-ord-row").hidden = S.blk.kind !== "list";
+      return;
+    }
+    if (tg.closest("#b-addrow")) { var rows = $("b-rows"); rows.insertAdjacentHTML("beforeend", factRowHTML(rows.children.length)); rows.lastElementChild.querySelector("input").focus(); return; }
+    if ((t = tg.closest("[data-blk]"))) { openBlk(t.getAttribute("data-blk"), t.hasAttribute("data-card") ? t.getAttribute("data-card") : null); return; }
+    if (tg.closest("[data-addblk]")) { openBlk("new", null); return; }
+    if ((t = tg.closest("[data-sec]"))) { setSec(t.getAttribute("data-sec")); return; }
+    if ((t = tg.closest("[data-sr]"))) { var bk = backFrom(); openSr({ mode: "view", id: t.getAttribute("data-sr") }, bk); return; }
+    if ((t = tg.closest("[data-srco]"))) { openSr({ mode: "co", key: t.getAttribute("data-srco") }, null); return; }
+    if ((t = tg.closest("[data-newsr]"))) { closeMenu(); openSrEdit(null, t.getAttribute("data-newsr")); return; }
+    if (tg.closest("[data-sredit]")) { if (S.sr && S.sr.id) { var keep = S.srBack; openSrEdit(S.sr.id); S.srBack = keep; } return; }
+    if (tg.closest("[data-srcopy]")) { var s0 = S.sr && findBy(S.shorui, S.sr.id); if (s0) copyText(s0.body, "本文"); return; }
+    if (tg.closest("[data-srback]")) { srBack(); return; }
     if (tg.closest("[data-new-app]")) { closeMenu(); openApp(null); return; }
     if (tg.closest("[data-new-job]")) { closeMenu(); openJob(null); return; }
     if ((t = tg.closest("[data-jf]"))) { S.jf = t.getAttribute("data-jf"); renderList(); return; }
