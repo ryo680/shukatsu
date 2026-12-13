@@ -1212,7 +1212,8 @@ import { firebaseConfig } from "./config.js";
   }
   function soonHTML(a) {
     var docs = shoruiFor(a.company), n = daysFromToday(a.nextOn);
-    var memo = docs.filter(function (s) { return /面接メモ/.test(s.title); })[0] || docs.filter(function (s) { return /面接/.test(s.title); })[0];
+    // 面接メモ・面談メモを先に。なければ「面接」「面談」が題に入る書類（v13 で面談も）
+    var memo = docs.filter(function (s) { return /面[接談]メモ/.test(s.title); })[0] || docs.filter(function (s) { return /面[接談]/.test(s.title); })[0];
     return '<section class="soon" aria-label="面接が近い会社"><p class="soon-d">' + esc(fmtDate(a.nextOn)) + "・" + esc(relDay(n)) + "</p>" +
       '<p class="soon-co">' + logoHTML(a.company, "s") + "<span>" + esc(dispName(a.company)) + "</span></p>" +
       '<p class="soon-w">' + esc(a.next || a.status) + "</p>" +
@@ -1511,7 +1512,7 @@ import { firebaseConfig } from "./config.js";
     fmRender();
     if (step > 0 && st.px === before) toast("これより大きくすると、1画面に入らない話題があります");
   }
-  // ---------- v12：カメラ表示（1かたまりずつ、カメラの真下に） ----------
+  // ---------- v12・v13：カメラ表示（1かたまりずつ、カメラの真下に） ----------
   // かたまり：▶の行から次の▶の前まで（◆の行も1かたまり）。全画面の練習と同じ分け方
   function fmCamBlocks(lines) {
     var out = [], blk = null;
@@ -1523,7 +1524,13 @@ import { firebaseConfig } from "./config.js";
       if (c === "▶" && blk.cue < 0) blk.cue = blk.rows.length;
       blk.rows.push(l);
     });
-    return out.length ? out : [{ rows: [""], onlySub: false, cue: -1 }];
+    // ▶も◆もないかたまり（会社のことの箇条など）は、1行ずつに分ける（1画面に入るように）
+    var res = [];
+    out.forEach(function (b) {
+      if (b.cue < 0 && !b.onlySub && b.rows.length > 1) b.rows.forEach(function (r) { res.push({ rows: [r], onlySub: false, cue: -1 }); });
+      else res.push(b);
+    });
+    return res.length ? res : [{ rows: [""], onlySub: false, cue: -1 }];
   }
   function fmCamRow(l) {
     var c = l.charAt(0);
