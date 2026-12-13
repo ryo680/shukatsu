@@ -454,7 +454,11 @@ html.fm-on, html.fm-on body { overflow: hidden; }
 .fm-pos { font-size: 15px; color: var(--sub); min-width: 4em; text-align: center; }
 .fm-gap { flex: 1; }
 .fm-close { background: var(--tint); color: var(--blue); }
-@media (max-width: 700px) { #fm-fs { display: none; } }
+@media (max-width: 700px) { #fm-fs, .fm-foot .fm-size { display: none; } }
+.fm-size { display: inline-flex; align-items: center; gap: 6px; }
+.fm-sm { min-width: 64px; padding: 0 12px; }
+.fm-size-n { min-width: 2em; font-size: 15px; color: var(--sub); text-align: center; }
+.fm-size-n::after { content: "px"; font-size: 14px; }
 .fm-btn[aria-pressed="true"] { background: var(--bluebtn); color: #fff; }
 .fm-pb { display: block; width: 100%; min-height: 44px; margin: 0 0 .2em; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: inherit; text-align: left; cursor: pointer; break-inside: avoid; }
 .fm-pb.gap { margin-top: .7em; }
@@ -783,6 +787,11 @@ html.fm-on, html.fm-on body { overflow: hidden; }
     <span class="fm-pos" id="fm-pos"></span>
     <button type="button" class="fm-btn" id="fm-next" aria-label="次の話題">次 →</button>
     <span class="fm-gap"></span>
+    <span class="fm-size" role="group" aria-label="字の大きさ">
+      <button type="button" class="fm-btn fm-sm" id="fm-smaller" aria-label="字を小さく">字 −</button>
+      <span class="fm-size-n" id="fm-size-n" aria-live="polite"></span>
+      <button type="button" class="fm-btn fm-sm" id="fm-bigger" aria-label="字を大きく">字 ＋</button>
+    </span>
     <button type="button" class="fm-btn" id="fm-pr" aria-pressed="false" title="▶の行だけ出します。押すと続きの文が出ます">練習</button>
     <button type="button" class="fm-btn" id="fm-fs" hidden>画面全体に広げる</button>
     <button type="button" class="fm-btn fm-close" id="fm-close">閉じる</button>
@@ -1144,14 +1153,19 @@ import { firebaseConfig } from "./config.js";
       '<span class="nm"><b>' + esc(sec.title) + "</b>" + (snip ? '<small class="jb-hit">' + esc(snip) + "</small>" : sec.sub ? "<small>" + esc(sec.sub) + "</small>" : "") + "</span>" +
       (n && !snip ? '<span class="jb-todo">書き足す ' + n + "</span>" : "") + chevHTML() + "</button>";
   }
+  // 同じ会社かどうか：会社名をそろえて同じなら同じ。ロゴの表で同じサイトになる名前（社名を変えた会社、グループ名など）も同じ会社とみなす
+  function coFam(name) {
+    var e = S.logos[coKey(name)];
+    return e ? "@" + (e.site || hostOf(e.logo)) : coKey(name);
+  }
   function shoruiFor(company) {
-    var k = coKey(company);
-    return S.shorui.filter(function (s) { return coKey(s.company) === k; }).sort(function (a, b) { return a.order - b.order || a.createdAt - b.createdAt || (a.id < b.id ? -1 : 1); });
+    var k = coFam(company);
+    return S.shorui.filter(function (s) { return coFam(s.company) === k; }).sort(function (a, b) { return a.order - b.order || a.createdAt - b.createdAt || (a.id < b.id ? -1 : 1); });
   }
   function shoruiCompanies() {
     var map = {}, out = [];
     S.shorui.forEach(function (s) {
-      var k = coKey(s.company);
+      var k = coFam(s.company);
       if (!map[k]) { map[k] = { key: k, company: s.company, list: [] }; out.push(map[k]); }
       map[k].list.push(s);
     });
@@ -1165,7 +1179,7 @@ import { firebaseConfig } from "./config.js";
   function bodyCount(t) { return String(t || "").replace(/\n/g, "").length; }
   // 応募書類の会社が「応募中」か：応募の記録がない会社と、終わっていない記録が1つでもある会社は応募中
   function coActive(key) {
-    var apps = S.apps.filter(function (a) { return coKey(a.company) === key; });
+    var apps = S.apps.filter(function (a) { return coFam(a.company) === key; });
     return !apps.length || apps.some(function (a) { return stGroup(a.status) !== "done"; });
   }
   // 面接が近い会社：終わっていない記録で、次の予定日が今日から7日以内、応募書類がある会社
@@ -1176,7 +1190,7 @@ import { firebaseConfig } from "./config.js";
       var n = daysFromToday(a.nextOn);
       return n >= 0 && n <= 7 && shoruiFor(a.company).length > 0;
     }).sort(function (a, b) { return a.nextOn < b.nextOn ? -1 : a.nextOn > b.nextOn ? 1 : 0; }).filter(function (a) {
-      var k = coKey(a.company);
+      var k = coFam(a.company);
       if (seen[k]) return false;
       seen[k] = true;
       return true;
@@ -1189,7 +1203,7 @@ import { firebaseConfig } from "./config.js";
       '<p class="soon-co">' + logoHTML(a.company, "s") + "<span>" + esc(dispName(a.company)) + "</span></p>" +
       '<p class="soon-w">' + esc(a.next || a.status) + "</p>" +
       '<div class="soon-acts">' + (memo ? '<button type="button" class="primary" data-soonfull="' + esc(memo.id) + '" aria-label="' + esc(memo.title) + 'を全画面で開く">メモを全画面で開く</button>' : "") +
-      '<button type="button" class="ghost" data-srco="' + esc(coKey(a.company)) + '">書類の一覧</button></div></section>';
+      '<button type="button" class="ghost" data-srco="' + esc(coFam(a.company)) + '">書類の一覧</button></div></section>';
   }
   function renderJibun(el) {
     if (S.sec) {
@@ -1428,24 +1442,59 @@ import { firebaseConfig } from "./config.js";
       return '<div class="fm-blk' + g + '">' + b.rows.join("<br>") + "</div>";
     }).join("");
   }
-  function fmFit() {
-    var main = $("fm-main"), box = $("fm-box");
-    if (!main || !box || $("fullmemo").hidden) return;
-    main.classList.remove("scroll");
-    var cs = getComputedStyle(main);
+  // 字の大きさ：書類の中のどの話題も同じ大きさにする（話題を変えても大きさが変わらない）。
+  // 上限は「字 −」「字 ＋」で変えられる（この端末の localStorage の shukatsu-fm-size）。はじめは広い画面22px、狭い画面20px
+  function fmDims() {
+    var main = $("fm-main"), cs = getComputedStyle(main);
     var H = main.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     var W = main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var wide = W >= 860, size;
-    function tryFit(cols, px) {
-      box.style.fontSize = px + "px";
-      box.style.columnCount = cols > 1 ? String(cols) : "";
-      box.style.height = cols > 1 ? H + "px" : "";
-      return cols > 1 ? box.scrollWidth <= box.clientWidth + 1 : box.scrollHeight <= H + 1;
-    }
-    for (size = wide ? 30 : 22; size >= (wide ? 22 : 16); size--) if (tryFit(1, size)) return;
-    if (wide) for (size = 26; size >= 16; size--) if (tryFit(2, size)) return;
-    tryFit(1, 16);
-    main.classList.add("scroll");
+    return { H: H, W: W, wide: W >= 860 };
+  }
+  function fmCap(wide) {
+    try { var v = Number(localStorage.getItem("shukatsu-fm-size")); if (v >= 16 && v <= 34) return v; } catch (e) { /* ignore */ }
+    return wide ? 22 : 20;
+  }
+  function fmTry(d, cols, px) {
+    var box = $("fm-box");
+    box.style.fontSize = px + "px";
+    box.style.columnCount = cols > 1 ? String(cols) : "";
+    box.style.height = cols > 1 ? d.H + "px" : "";
+    return cols > 1 ? box.scrollWidth <= box.clientWidth + 1 : box.scrollHeight <= d.H + 1;
+  }
+  function fmSecHTML(sec, practice) { return '<h2 class="fm-title" id="fm-title">' + esc(sec.h) + "</h2>" + fmBlocksHTML(sec.lines, practice); }
+  function fmColsFor(d, px) { return fmTry(d, 1, px) ? 1 : d.wide && fmTry(d, 2, px) ? 2 : 0; }
+  function fmCalcSize() {
+    var st = S.fm;
+    if (!st || $("fullmemo").hidden) return;
+    var d = fmDims(), cap = fmCap(d.wide), box = $("fm-box");
+    $("fm-main").classList.remove("scroll");
+    // 16px でも入らない話題（スクロールになる話題）は、大きさ決めに入れない
+    var cand = st.secs.filter(function (x) { box.innerHTML = fmSecHTML(x); return fmColsFor(d, 16) > 0; });
+    var allFit = function (px) { return cand.every(function (x) { box.innerHTML = fmSecHTML(x); return fmColsFor(d, px) > 0; }); };
+    var lo = 16, hi = Math.max(16, cap);
+    if (allFit(hi)) lo = hi;
+    else { while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (allFit(mid)) lo = mid; else hi = mid; } }
+    st.px = lo;
+    st.cap = cap;
+  }
+  function fmFit() {
+    var st = S.fm;
+    if (!st || $("fullmemo").hidden) return;
+    var d = fmDims(), px = st.px || 16;
+    $("fm-main").classList.remove("scroll");
+    if (!fmColsFor(d, px)) { fmTry(d, 1, px); $("fm-main").classList.add("scroll"); }
+    $("fm-smaller").disabled = px <= 16;
+    $("fm-bigger").disabled = px >= 34;
+    $("fm-size-n").textContent = px;
+  }
+  function fmResize(step) {
+    var st = S.fm;
+    if (!st) return;
+    var before = st.px, want = Math.max(16, Math.min(34, before + step));
+    try { localStorage.setItem("shukatsu-fm-size", String(want)); } catch (e) { /* ignore */ }
+    fmCalcSize();
+    fmRender();
+    if (step > 0 && st.px === before) toast("これより大きくすると、1画面に入らない話題があります");
   }
   function fmRender() {
     var st = S.fm;
@@ -1455,7 +1504,7 @@ import { firebaseConfig } from "./config.js";
     $("fm-bar").innerHTML = st.secs.map(function (x, i) {
       return '<button type="button" class="fm-chip" role="tab" aria-selected="' + (i === st.i) + '" data-fm-go="' + i + '">' + esc(x.label) + "</button>";
     }).join("");
-    $("fm-box").innerHTML = '<h2 class="fm-title" id="fm-title">' + esc(sec.h) + "</h2>" + fmBlocksHTML(sec.lines);
+    $("fm-box").innerHTML = fmSecHTML(sec);
     $("fm-pos").textContent = (st.i + 1) + " / " + st.secs.length;
     $("fm-prev").hidden = $("fm-next").hidden = $("fm-pos").hidden = !many;
     $("fm-prev").disabled = st.i === 0;
@@ -1465,7 +1514,7 @@ import { firebaseConfig } from "./config.js";
     var pr = !!S.fmPractice;
     $("fm-pr").setAttribute("aria-pressed", String(pr));
     $("fm-pr").textContent = pr ? "練習中" : "練習";
-    if (pr) $("fm-box").innerHTML = '<h2 class="fm-title" id="fm-title">' + esc(sec.h) + "</h2>" + fmBlocksHTML(sec.lines, true);
+    if (pr) $("fm-box").innerHTML = fmSecHTML(sec, true);
     var on = $("fm-bar").querySelector('[aria-selected="true"]');
     if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
@@ -1479,6 +1528,8 @@ import { firebaseConfig } from "./config.js";
     var el = $("fullmemo");
     $("fm-fs").hidden = !(document.fullscreenEnabled && el.requestFullscreen);
     $("fm-fs").textContent = document.fullscreenElement ? "広げるのをやめる" : "画面全体に広げる";
+    fmRender(); // 先に話題のボタンを出してから（ボタンの段の高さで、使える高さが変わる）
+    fmCalcSize();
     fmRender();
     try { $("fm-close").focus({ preventScroll: true }); } catch (e) { /* ignore */ }
   }
@@ -1510,7 +1561,7 @@ import { firebaseConfig } from "./config.js";
     var st = S.sr;
     if (!st) return;
     if (st.mode === "co") {
-      var list = S.shorui.filter(function (s) { return coKey(s.company) === st.key; });
+      var list = S.shorui.filter(function (s) { return coFam(s.company) === st.key; });
       if (!list.length) { closeSheets(); return; }
       var company = list[0].company;
       showSrView(srBackHTML() + '<div class="sr-co">' + logoHTML(company) + "<b>" + esc(dispName(company)) + '</b></div><div class="dsec" style="margin-top:14px">' +
@@ -2557,7 +2608,7 @@ import { firebaseConfig } from "./config.js";
     if ((t = tg.closest("[data-today]"))) { $(t.getAttribute("data-today")).value = today(); return; }
     if ((t = tg.closest("[data-fm-go]"))) { fmGo(Number(t.getAttribute("data-fm-go"))); return; }
     if ((t = tg.closest("[data-fm-reveal]"))) { var op = !t.classList.contains("open"); t.classList.toggle("open", op); t.setAttribute("aria-expanded", String(op)); return; }
-    if ((t = tg.closest("[data-soonfull]"))) { var sd = findBy(S.shorui, t.getAttribute("data-soonfull")); openSr({ mode: "view", id: t.getAttribute("data-soonfull") }, sd ? { co: coKey(sd.company) } : null); openFull(); return; }
+    if ((t = tg.closest("[data-soonfull]"))) { var sd = findBy(S.shorui, t.getAttribute("data-soonfull")); openSr({ mode: "view", id: t.getAttribute("data-soonfull") }, sd ? { co: coFam(sd.company) } : null); openFull(); return; }
     if (tg.closest("[data-jbfold]")) { S.jbEndOpen = !S.jbEndOpen; render(); return; }
     if (tg.closest("[data-srfull]")) { openFull(); return; }
     if (tg.closest("[data-close]")) { closeSheets(); return; }
@@ -2634,10 +2685,12 @@ import { firebaseConfig } from "./config.js";
   document.addEventListener("fullscreenchange", function () {
     if (!S.fm) return;
     $("fm-fs").textContent = document.fullscreenElement ? "広げるのをやめる" : "画面全体に広げる";
-    requestAnimationFrame(fmRender);
+    requestAnimationFrame(function () { fmCalcSize(); fmRender(); });
   });
   var fmRaf = 0;
-  window.addEventListener("resize", function () { if (!S.fm) return; cancelAnimationFrame(fmRaf); fmRaf = requestAnimationFrame(fmRender); });
+  window.addEventListener("resize", function () { if (!S.fm) return; cancelAnimationFrame(fmRaf); fmRaf = requestAnimationFrame(function () { fmCalcSize(); fmRender(); }); });
+  $("fm-smaller").addEventListener("click", function () { fmResize(-2); });
+  $("fm-bigger").addEventListener("click", function () { fmResize(2); });
   $("backup-save").addEventListener("click", backupSave);
   $("csv-apps").addEventListener("click", csvApps);
   $("csv-jobs").addEventListener("click", csvJobs);
