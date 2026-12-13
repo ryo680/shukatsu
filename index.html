@@ -486,6 +486,19 @@ html.fm-on, html.fm-on body { overflow: hidden; }
 .jb-fold + .group { margin-top: 8px; }
 @media (max-width: 480px) { .fm-pos { display: none; } }
 @media (max-width: 480px) { .fm-main { padding: 12px 16px; } .fm-btn { min-width: 64px; padding: 0 12px; } .fm-foot { gap: 6px; padding: 8px 10px; } }
+/* v12：カメラ表示。画面の上の真ん中（ノートPCのカメラの真下）に、いま話す1かたまりだけを出す。話題のボタンは下へ */
+.fm.cam .fm-main { order: 1; padding-top: 10px; }
+.fm.cam .fm-bar { order: 2; border-bottom: 0; border-top: 1px solid var(--sep); }
+.fm.cam .fm-foot { order: 3; }
+.fm.cam .fm-box { max-width: 20em; margin: 0 auto; line-height: 1.45; }
+.fmc-pos { margin: 0 0 .3em; font-size: max(14px, .5em); font-weight: 700; color: var(--sub); }
+.fmc-pos .fm-title { display: inline; font-size: inherit; margin: 0; color: inherit; }
+.fmc-blk { margin: 0; }
+.fmc-blk .fm-cue { display: inline-block; margin-bottom: .1em; }
+.fm.cam .fm-pb { margin: 0; }
+.fmc-next { margin: .6em 0 0; font-size: max(14px, .5em); color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fm-foot { flex-wrap: wrap; row-gap: 6px; }
+@media (max-width: 480px) { .fm-foot { justify-content: flex-end; } }
 .sr-count { font-size: 15px; color: var(--sub); text-align: right; margin-top: 6px; }
 .sr-acts { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
 .sr-acts .primary, .sr-acts .ghost { width: 100%; min-height: 50px; }
@@ -792,6 +805,7 @@ html.fm-on, html.fm-on body { overflow: hidden; }
       <span class="fm-size-n" id="fm-size-n" aria-live="polite"></span>
       <button type="button" class="fm-btn fm-sm" id="fm-bigger" aria-label="字を大きく">字 ＋</button>
     </span>
+    <button type="button" class="fm-btn" id="fm-cam" aria-pressed="false" title="文字を画面の上の真ん中（カメラの真下）に、1かたまりずつ出します。スペースや → で次へ">カメラ表示</button>
     <button type="button" class="fm-btn" id="fm-pr" aria-pressed="false" title="▶の行だけ出します。押すと続きの文が出ます">練習</button>
     <button type="button" class="fm-btn" id="fm-fs" hidden>画面全体に広げる</button>
     <button type="button" class="fm-btn fm-close" id="fm-close">閉じる</button>
@@ -1465,7 +1479,7 @@ import { firebaseConfig } from "./config.js";
   function fmColsFor(d, px) { return fmTry(d, 1, px) ? 1 : d.wide && fmTry(d, 2, px) ? 2 : 0; }
   function fmCalcSize() {
     var st = S.fm;
-    if (!st || $("fullmemo").hidden) return;
+    if (!st || $("fullmemo").hidden || S.fmCam) return;
     var d = fmDims(), cap = fmCap(d.wide), box = $("fm-box");
     $("fm-main").classList.remove("scroll");
     // 16px でも入らない話題（スクロールになる話題）は、大きさ決めに入れない
@@ -1490,22 +1504,119 @@ import { firebaseConfig } from "./config.js";
   function fmResize(step) {
     var st = S.fm;
     if (!st) return;
+    if (S.fmCam) { fmCamResize(step); return; }
     var before = st.px, want = Math.max(16, Math.min(34, before + step));
     try { localStorage.setItem("shukatsu-fm-size", String(want)); } catch (e) { /* ignore */ }
     fmCalcSize();
     fmRender();
     if (step > 0 && st.px === before) toast("これより大きくすると、1画面に入らない話題があります");
   }
+  // ---------- v12：カメラ表示（1かたまりずつ、カメラの真下に） ----------
+  // かたまり：▶の行から次の▶の前まで（◆の行も1かたまり）。全画面の練習と同じ分け方
+  function fmCamBlocks(lines) {
+    var out = [], blk = null;
+    lines.forEach(function (l) {
+      if (!l.trim()) { blk = null; return; }
+      var c = l.charAt(0);
+      if (!blk || c === "◆" || (c === "▶" && !blk.onlySub)) { blk = { rows: [], onlySub: c === "◆", cue: -1 }; out.push(blk); }
+      else if (c === "▶") blk.onlySub = false;
+      if (c === "▶" && blk.cue < 0) blk.cue = blk.rows.length;
+      blk.rows.push(l);
+    });
+    return out.length ? out : [{ rows: [""], onlySub: false, cue: -1 }];
+  }
+  function fmCamRow(l) {
+    var c = l.charAt(0);
+    return c === "▶" ? '<span class="fm-cue">' + esc(l) + "</span>" : c === "◆" ? '<span class="fm-sub">' + esc(l) + "</span>" : esc(l);
+  }
+  function fmCamCap(wide) {
+    try { var v = Number(localStorage.getItem("shukatsu-fm-cam-size")); if (v >= 18 && v <= 40) return v; } catch (e) { /* ignore */ }
+    return wide ? 28 : 22;
+  }
+  function fmCamResize(step) {
+    var want = Math.max(18, Math.min(40, fmCamCap(fmDims().wide) + step));
+    try { localStorage.setItem("shukatsu-fm-cam-size", String(want)); } catch (e) { /* ignore */ }
+    fmRender();
+  }
+  function fmCamSecBlocks(i) {
+    var sec = S.fm.secs[i];
+    if (!sec.blocks) sec.blocks = fmCamBlocks(sec.lines);
+    return sec.blocks;
+  }
+  // 次・前：話題の終わりまで来たら、次の話題の最初のかたまりへ（前は、前の話題の最後のかたまりへ）
+  function fmCamStep(dir) {
+    var st = S.fm;
+    if (!st) return;
+    var n = fmCamSecBlocks(st.i).length, b = st.b || 0;
+    if (dir > 0) {
+      if (b < n - 1) { st.b = b + 1; fmRender(); }
+      else if (st.i < st.secs.length - 1) fmGo(st.i + 1);
+    } else {
+      if (b > 0) { st.b = b - 1; fmRender(); }
+      else if (st.i > 0) fmGo(st.i - 1, true);
+    }
+  }
+  // スペース：練習中で続きが隠れていれば、続きを出す。出ていれば次のかたまりへ
+  function fmCamSpace() {
+    var pb = $("fm-box").querySelector(".fm-pb:not(.open)");
+    if (pb) { pb.classList.add("open"); pb.setAttribute("aria-expanded", "true"); return; }
+    fmCamStep(1);
+  }
+  function fmCamRender() {
+    var st = S.fm, sec = st.secs[st.i], blocks = fmCamSecBlocks(st.i), many = st.secs.length > 1;
+    if (!(st.b >= 0 && st.b < blocks.length)) st.b = st.b < 0 ? 0 : Math.max(0, blocks.length - 1);
+    var b = blocks[st.b], pr = !!S.fmPractice, d = fmDims(), px = fmCamCap(d.wide), box = $("fm-box");
+    var body;
+    if (pr && b.cue >= 0 && b.rows.length > b.cue + 1) {
+      body = '<button type="button" class="fm-pb" data-fm-reveal aria-expanded="false">' + b.rows.slice(0, b.cue + 1).map(fmCamRow).join("<br>") +
+        '<span class="fm-hint">（スペースで続き）</span><span class="fm-rest"><br>' + b.rows.slice(b.cue + 1).map(fmCamRow).join("<br>") + "</span></button>";
+    } else body = '<div class="fmc-blk">' + b.rows.map(fmCamRow).join("<br>") + "</div>";
+    var nx = "";
+    if (st.b < blocks.length - 1) nx = "次：" + blocks[st.b + 1].rows[0];
+    else if (st.i < st.secs.length - 1) nx = "次の話題：" + st.secs[st.i + 1].label;
+    box.style.fontSize = px + "px";
+    box.style.columnCount = "";
+    box.style.height = "";
+    box.innerHTML = '<p class="fmc-pos"><span class="fm-title" id="fm-title">' + esc(sec.label) + "</span>　" + (st.b + 1) + " / " + blocks.length + "</p>" + body +
+      (nx ? '<p class="fmc-next">' + esc(nx) + "</p>" : "");
+    $("fm-main").scrollTop = 0;
+    var main = $("fm-main");
+    main.classList.toggle("scroll", box.scrollHeight > fmDims().H + 1);
+    $("fm-prev").hidden = $("fm-next").hidden = false;
+    $("fm-pos").hidden = !many;
+    $("fm-prev").disabled = st.i === 0 && st.b === 0;
+    $("fm-next").disabled = st.i === st.secs.length - 1 && st.b === blocks.length - 1;
+    $("fm-prev").setAttribute("aria-label", "前のかたまり");
+    $("fm-next").setAttribute("aria-label", "次のかたまり");
+    $("fm-smaller").disabled = px <= 18;
+    $("fm-bigger").disabled = px >= 40;
+    $("fm-size-n").textContent = px;
+  }
   function fmRender() {
     var st = S.fm;
     if (!st) return;
     var sec = st.secs[st.i], many = st.secs.length > 1;
+    var cam = !!S.fmCam;
+    $("fullmemo").classList.toggle("cam", cam);
+    $("fm-cam").setAttribute("aria-pressed", String(cam));
+    $("fm-cam").textContent = cam ? "カメラ表示中" : "カメラ表示";
     $("fm-bar").hidden = !many;
     $("fm-bar").innerHTML = st.secs.map(function (x, i) {
       return '<button type="button" class="fm-chip" role="tab" aria-selected="' + (i === st.i) + '" data-fm-go="' + i + '">' + esc(x.label) + "</button>";
     }).join("");
-    $("fm-box").innerHTML = fmSecHTML(sec);
     $("fm-pos").textContent = (st.i + 1) + " / " + st.secs.length;
+    if (cam) {
+      var prc = !!S.fmPractice;
+      $("fm-pr").setAttribute("aria-pressed", String(prc));
+      $("fm-pr").textContent = prc ? "練習中" : "練習";
+      fmCamRender();
+      var onc = $("fm-bar").querySelector('[aria-selected="true"]');
+      if (onc && onc.scrollIntoView) onc.scrollIntoView({ block: "nearest", inline: "nearest" });
+      return;
+    }
+    $("fm-prev").setAttribute("aria-label", "前の話題");
+    $("fm-next").setAttribute("aria-label", "次の話題");
+    $("fm-box").innerHTML = fmSecHTML(sec);
     $("fm-prev").hidden = $("fm-next").hidden = $("fm-pos").hidden = !many;
     $("fm-prev").disabled = st.i === 0;
     $("fm-next").disabled = st.i === st.secs.length - 1;
@@ -1522,7 +1633,8 @@ import { firebaseConfig } from "./config.js";
     var s = S.sr && findBy(S.shorui, S.sr.id);
     if (!s) return;
     var secs = fmSections(s), keep = S.fmPos ? S.fmPos[s.id] : null;
-    S.fm = { id: s.id, secs: secs, i: typeof keep === "number" && keep < secs.length ? keep : 0, back: document.activeElement };
+    S.fm = { id: s.id, secs: secs, i: typeof keep === "number" && keep < secs.length ? keep : 0, b: 0, back: document.activeElement };
+    try { S.fmCam = localStorage.getItem("shukatsu-fm-cam") === "1"; } catch (e) { /* ignore */ }
     $("fullmemo").hidden = false;
     document.documentElement.classList.add("fm-on");
     var el = $("fullmemo");
@@ -1533,12 +1645,13 @@ import { firebaseConfig } from "./config.js";
     fmRender();
     try { $("fm-close").focus({ preventScroll: true }); } catch (e) { /* ignore */ }
   }
-  function fmGo(i) {
+  function fmGo(i, toEnd) {
     var st = S.fm;
     if (!st) return;
     i = Math.max(0, Math.min(st.secs.length - 1, i));
     if (i === st.i) return;
     st.i = i;
+    st.b = toEnd && S.fmCam ? fmCamSecBlocks(i).length - 1 : 0;
     S.fmPos = S.fmPos || {};
     S.fmPos[st.id] = i;
     fmRender();
@@ -2667,6 +2780,12 @@ import { firebaseConfig } from "./config.js";
     if (S.fm) {
       var k = e.key, sc = $("fm-main").classList.contains("scroll");
       if (k === "Escape") { e.preventDefault(); closeFull(); return; }
+      if (S.fmCam) {
+        // カメラ表示：スペース・→・↓・PageDown で次のかたまり、←・↑・PageUp で前（プレゼン用のリモコンでも進める）
+        if (k === " " || k === "Spacebar") { e.preventDefault(); if (!e.repeat) fmCamSpace(); return; }
+        if (k === "ArrowRight" || k === "PageDown" || (k === "ArrowDown" && !sc)) { e.preventDefault(); fmCamStep(1); return; }
+        if (k === "ArrowLeft" || k === "PageUp" || (k === "ArrowUp" && !sc)) { e.preventDefault(); fmCamStep(-1); return; }
+      }
       if (k === "ArrowRight" || k === "PageDown" || (k === "ArrowDown" && !sc)) { e.preventDefault(); fmGo(S.fm.i + 1); return; }
       if (k === "ArrowLeft" || k === "PageUp" || (k === "ArrowUp" && !sc)) { e.preventDefault(); fmGo(S.fm.i - 1); return; }
       if (k === "Home") { e.preventDefault(); fmGo(0); return; }
@@ -2677,8 +2796,18 @@ import { firebaseConfig } from "./config.js";
     if (!$("addmenu").hidden) { closeMenu(); $("open-add").focus(); return; }
     if (!$("scrim").hidden) closeSheets();
   });
-  $("fm-prev").addEventListener("click", function () { if (S.fm) fmGo(S.fm.i - 1); });
-  $("fm-next").addEventListener("click", function () { if (S.fm) fmGo(S.fm.i + 1); });
+  $("fm-prev").addEventListener("click", function () { if (S.fm) { if (S.fmCam) fmCamStep(-1); else fmGo(S.fm.i - 1); } });
+  $("fm-next").addEventListener("click", function () { if (S.fm) { if (S.fmCam) fmCamStep(1); else fmGo(S.fm.i + 1); } });
+  // カメラ表示のとき、スペースで押されたボタン（閉じるなど）が動かないように
+  document.addEventListener("keyup", function (e) { if (S.fm && S.fmCam && (e.key === " " || e.key === "Spacebar")) e.preventDefault(); }, true);
+  $("fm-cam").addEventListener("click", function () {
+    S.fmCam = !S.fmCam;
+    try { localStorage.setItem("shukatsu-fm-cam", S.fmCam ? "1" : "0"); } catch (e) { /* ignore */ }
+    if (!S.fm) return;
+    S.fm.b = 0;
+    fmRender();
+    if (!S.fmCam) { fmCalcSize(); fmRender(); }
+  });
   $("fm-close").addEventListener("click", closeFull);
   $("fm-fs").addEventListener("click", fmToggleFs);
   $("fm-pr").addEventListener("click", function () { S.fmPractice = !S.fmPractice; if (S.fm) fmRender(); });
