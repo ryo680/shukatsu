@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<script>try { var t0 = localStorage.getItem("shukatsu-theme"); if (t0 === "dark" || t0 === "light") { document.documentElement.setAttribute("data-theme", t0); document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", t0 === "dark" ? "#000000" : "#F2F2F7"); }); } } catch (e) {}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SHIGOTO">
@@ -429,6 +430,58 @@ svg { flex: none; }
 .sr-co b { font-size: 17px; }
 .sr-note { font-size: 15px; color: var(--sub); margin-top: 8px; overflow-wrap: anywhere; }
 .sr-body { font-size: 17px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sr-cue { font-weight: 700; color: var(--orange); }
+.sr-hd { display: inline-block; font-weight: 700; font-size: 19px; margin-top: 8px; }
+.theme-seg { margin: 10px 0 0; }
+/* 全画面で見る（話題ごとに1画面。応募書類の【】で区切る） */
+html.fm-on, html.fm-on body { overflow: hidden; }
+.fm { position: fixed; inset: 0; z-index: 35; background: var(--bg); color: var(--text); display: flex; flex-direction: column; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); overscroll-behavior: contain; }
+.fm[hidden], .fm-bar[hidden] { display: none; }
+.fm-bar { flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px; border-bottom: 1px solid var(--sep); }
+.fm-chip { flex: none; min-height: 44px; padding: 0 12px; border: 0; border-radius: 22px; background: var(--fill2); color: var(--text); font-size: 15px; font-weight: 700; }
+.fm-chip[aria-selected="true"] { background: var(--bluebtn); color: #fff; }
+.fm-main { flex: 1; min-height: 0; padding: 16px 28px; overflow: hidden; }
+.fm-main.scroll { overflow-y: auto; }
+.fm-box { line-height: 1.5; overflow-wrap: anywhere; column-gap: 44px; column-fill: auto; }
+.fm-title { font-size: max(14px, .8em); font-weight: 800; color: var(--sub); margin: 0 0 .35em; }
+.fm-blk { margin: 0 0 .2em; break-inside: avoid; }
+.fm-blk.gap { margin-top: .7em; }
+.fm-cue { font-weight: 700; color: var(--orange); }
+.fm-sub { font-weight: 700; color: var(--sub); }
+.fm-foot { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-top: 1px solid var(--sep); }
+.fm-btn { min-height: 44px; min-width: 88px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--fill2); color: var(--text); font-size: 15px; font-weight: 700; }
+.fm-btn:disabled { opacity: .45; }
+.fm-pos { font-size: 15px; color: var(--sub); min-width: 4em; text-align: center; }
+.fm-gap { flex: 1; }
+.fm-close { background: var(--tint); color: var(--blue); }
+@media (max-width: 700px) { #fm-fs { display: none; } }
+.fm-btn[aria-pressed="true"] { background: var(--bluebtn); color: #fff; }
+.fm-pb { display: block; width: 100%; min-height: 44px; margin: 0 0 .2em; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: inherit; text-align: left; cursor: pointer; break-inside: avoid; }
+.fm-pb.gap { margin-top: .7em; }
+.fm-pb .fm-rest { display: none; }
+.fm-pb.open .fm-rest { display: inline; }
+.fm-pb.open .fm-hint { display: none; }
+.fm-hint { margin-left: .5em; font-size: max(14px, .6em); font-weight: 400; color: var(--sub); }
+/* 書類のシートの上の「‹ 一覧」（スクロールしても残る） */
+.sr-hback { flex: none; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin-left: -10px; padding: 0 10px; border: 0; background: none; color: var(--blue); font-size: 17px; }
+.sr-hback svg { width: 14px; height: 14px; transform: rotate(180deg); }
+.sr-hback[hidden] { display: none; }
+#srsheet .sheet-head h2 { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* じぶん：面接が近い会社と、選考が終わった会社のたたみ */
+.soon { margin: 4px 0 18px; padding: 14px 16px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+.soon + .soon { margin-top: -8px; }
+.soon-d { font-size: 15px; font-weight: 700; color: var(--orange); }
+.soon-co { display: flex; align-items: center; gap: 10px; margin: 6px 0 2px; font-size: 18px; font-weight: 700; }
+.soon-w { font-size: 15px; color: var(--sub); }
+.soon-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.soon-acts button { min-height: 44px; }
+.jb-fold { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; margin: 12px 0 0; padding: 0 16px; border: 0; border-radius: 14px; background: var(--card); color: var(--text); font-size: 16px; font-weight: 700; text-align: left; }
+.jb-fold svg { width: 14px; height: 14px; transform: rotate(90deg); color: var(--sub); }
+.jb-fold[aria-expanded="true"] svg { transform: rotate(-90deg); }
+.jb-fold .n { margin-left: 8px; font-weight: 400; color: var(--sub); }
+.jb-fold + .group { margin-top: 8px; }
+@media (max-width: 480px) { .fm-pos { display: none; } }
+@media (max-width: 480px) { .fm-main { padding: 12px 16px; } .fm-btn { min-width: 64px; padding: 0 12px; } .fm-foot { gap: 6px; padding: 8px 10px; } }
 .sr-count { font-size: 15px; color: var(--sub); text-align: right; margin-top: 6px; }
 .sr-acts { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
 .sr-acts .primary, .sr-acts .ghost { width: 100%; min-height: 50px; }
@@ -633,6 +686,15 @@ svg { flex: none; }
     </div>
     <p class="hint" id="set-who"></p>
     <section class="set-sec">
+      <h3>表示</h3>
+      <p class="hint">「端末どおり」は、パソコンやスマホの設定に合わせます。この端末だけの設定です。</p>
+      <div class="seg theme-seg" role="group" aria-label="表示" style="grid-template-columns:repeat(3,1fr)">
+        <button type="button" data-theme-set="auto" aria-pressed="true">端末どおり</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">明るい</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">暗い</button>
+      </div>
+    </section>
+    <section class="set-sec">
       <h3>ファイルから読み込む</h3>
       <p class="hint">チャットでもらった読み込み用のファイルや、バックアップ（.json）を読み込みます。選ぶと、どう入るか（上書き・入れ替え・書き足し）を先に表示します。</p>
       <label class="ghost filebtn" for="restore-file" id="restore-label">ファイルを選ぶ</label>
@@ -689,6 +751,7 @@ svg { flex: none; }
 <section class="sheet tall" id="srsheet" role="dialog" aria-modal="true" aria-labelledby="sr-title" hidden>
   <div class="sheet-inner">
     <div class="sheet-head">
+      <button type="button" class="sr-hback" id="sr-hback" data-srback hidden></button>
       <h2 id="sr-title">応募書類</h2>
       <button type="button" class="ghost" data-close>閉じる</button>
     </div>
@@ -711,6 +774,20 @@ svg { flex: none; }
     </form>
   </div>
 </section>
+
+<div class="fm" id="fullmemo" role="dialog" aria-modal="true" aria-labelledby="fm-title" hidden>
+  <div class="fm-bar" id="fm-bar" role="tablist" aria-label="話題"></div>
+  <div class="fm-main" id="fm-main"><div class="fm-box" id="fm-box"></div></div>
+  <div class="fm-foot">
+    <button type="button" class="fm-btn" id="fm-prev" aria-label="前の話題">← 前</button>
+    <span class="fm-pos" id="fm-pos"></span>
+    <button type="button" class="fm-btn" id="fm-next" aria-label="次の話題">次 →</button>
+    <span class="fm-gap"></span>
+    <button type="button" class="fm-btn" id="fm-pr" aria-pressed="false" title="▶の行だけ出します。押すと続きの文が出ます">練習</button>
+    <button type="button" class="fm-btn" id="fm-fs" hidden>画面全体に広げる</button>
+    <button type="button" class="fm-btn fm-close" id="fm-close">閉じる</button>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1086,6 +1163,34 @@ import { firebaseConfig } from "./config.js";
       '<span class="nm"><b>' + esc(s.title || "書類") + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span>" + chevHTML() + "</button>";
   }
   function bodyCount(t) { return String(t || "").replace(/\n/g, "").length; }
+  // 応募書類の会社が「応募中」か：応募の記録がない会社と、終わっていない記録が1つでもある会社は応募中
+  function coActive(key) {
+    var apps = S.apps.filter(function (a) { return coKey(a.company) === key; });
+    return !apps.length || apps.some(function (a) { return stGroup(a.status) !== "done"; });
+  }
+  // 面接が近い会社：終わっていない記録で、次の予定日が今日から7日以内、応募書類がある会社
+  function soonList() {
+    var seen = {};
+    return S.apps.filter(function (a) {
+      if (!a.nextOn || stGroup(a.status) === "done") return false;
+      var n = daysFromToday(a.nextOn);
+      return n >= 0 && n <= 7 && shoruiFor(a.company).length > 0;
+    }).sort(function (a, b) { return a.nextOn < b.nextOn ? -1 : a.nextOn > b.nextOn ? 1 : 0; }).filter(function (a) {
+      var k = coKey(a.company);
+      if (seen[k]) return false;
+      seen[k] = true;
+      return true;
+    });
+  }
+  function soonHTML(a) {
+    var docs = shoruiFor(a.company), n = daysFromToday(a.nextOn);
+    var memo = docs.filter(function (s) { return /面接メモ/.test(s.title); })[0] || docs.filter(function (s) { return /面接/.test(s.title); })[0];
+    return '<section class="soon" aria-label="面接が近い会社"><p class="soon-d">' + esc(fmtDate(a.nextOn)) + "・" + esc(relDay(n)) + "</p>" +
+      '<p class="soon-co">' + logoHTML(a.company, "s") + "<span>" + esc(dispName(a.company)) + "</span></p>" +
+      '<p class="soon-w">' + esc(a.next || a.status) + "</p>" +
+      '<div class="soon-acts">' + (memo ? '<button type="button" class="primary" data-soonfull="' + esc(memo.id) + '" aria-label="' + esc(memo.title) + 'を全画面で開く">メモを全画面で開く</button>' : "") +
+      '<button type="button" class="ghost" data-srco="' + esc(coKey(a.company)) + '">書類の一覧</button></div></section>';
+  }
   function renderJibun(el) {
     if (S.sec) {
       var sec = findBy(S.jibun, S.sec);
@@ -1097,13 +1202,21 @@ import { firebaseConfig } from "./config.js";
     else if (!S.jibun.length && !S.shorui.length) {
       html += '<div class="empty"><p>まだ素材が入っていません。</p><p>チャットでもらった読み込み用のファイル（shukatsu-jibun-….json）を、右上の 設定 ›「ファイルを選ぶ」で読み込んでください。</p></div>';
     } else {
+      html += soonList().map(soonHTML).join("");
       if (S.jibun.length) html += '<div class="group">' + S.jibun.map(function (x) { return secRowHTML(x); }).join("") + "</div>";
       var cos = shoruiCompanies();
       if (cos.length) {
-        html += '<h2 class="sec-h">会社ごとの応募書類<span class="n">' + cos.length + "社</span></h2>" + '<div class="group">' + cos.map(function (c) {
+        var coRow = function (c) {
           return '<button type="button" class="jb-row" data-srco="' + esc(c.key) + '">' + logoHTML(c.company, "s") +
             '<span class="nm"><b>' + esc(dispName(c.company)) + "</b><small>" + esc(c.list.map(function (x) { return x.title; }).join("、")) + "</small></span>" + chevHTML() + "</button>";
-        }).join("") + "</div>";
+        };
+        var act = cos.filter(function (c) { return coActive(c.key); }), ended = cos.filter(function (c) { return !coActive(c.key); });
+        html += '<h2 class="sec-h">応募中の会社の書類<span class="n">' + act.length + "社</span></h2>" +
+          (act.length ? '<div class="group">' + act.map(coRow).join("") + "</div>" : quietHTML("応募中の会社の書類はありません。"));
+        if (ended.length) {
+          html += '<button type="button" class="jb-fold" data-jbfold aria-expanded="' + !!S.jbEndOpen + '"><span>選考が終わった会社<span class="n">' + ended.length + "社</span></span>" + ICON.chev + "</button>" +
+            (S.jbEndOpen ? '<div class="group">' + ended.map(coRow).join("") + "</div>" : "");
+        }
       }
     }
     if (writable()) html += '<div style="height:12px"></div><button type="button" class="addbtn" data-newsr="">' + ICON.plus + "応募書類を足す</button>";
@@ -1255,17 +1368,143 @@ import { firebaseConfig } from "./config.js";
   }
 
   /* 会社ごとの応募書類のシート */
-  function srBackHTML() {
-    var b = S.srBack;
-    if (!b) return "";
-    var label = b.detail ? "会社の画面に戻る" : b.app ? "応募の記録に戻る" : b.co ? "この会社の書類に戻る" : "";
-    return label ? '<button type="button" class="jb-back" style="margin-left:-12px" data-srback>' + ICON.chev + esc(label) + "</button>" : "";
+  // 戻る先は、シートの上（スクロールしても残る）の「‹ 一覧」などに出す。本文の中には出さない
+  function srBackHTML() { return ""; }
+  function srHeadBack(show) {
+    var b = S.srBack, btn = $("sr-hback");
+    var lab = !show || !b ? null : b.detail ? ["会社", "会社の画面に戻る"] : b.app ? ["記録", "応募の記録に戻る"] : b.co ? ["一覧", "この会社の書類の一覧に戻る"] : null;
+    btn.hidden = !lab;
+    if (lab) { btn.innerHTML = ICON.chev + esc(lab[0]); btn.setAttribute("aria-label", lab[1]); }
   }
   function showSrView(html, title) {
+    srHeadBack(true);
     $("sr-title").textContent = title;
     $("sr-view").innerHTML = html;
     $("sr-view").hidden = false;
     $("sr-form").hidden = true;
+  }
+  // 応募書類の本文：▶で始まる行（話し出しの言葉）と【で始まる行（見出し）を目立たせる。表示だけで、コピーする文は変えない
+  function srBodyHTML(t) {
+    if (!t) return "（本文なし）";
+    return String(t).split("\n").map(function (l) {
+      var e = esc(l);
+      return l.charAt(0) === "▶" ? '<span class="sr-cue">' + e + "</span>" : l.charAt(0) === "【" ? '<span class="sr-hd">' + e + "</span>" : e;
+    }).join("\n");
+  }
+  // 全画面で見る：【で始まる行ごとに話題を分け、1画面に1つの話題。字の大きさは画面に合わせ、長いときは2列。収まらないときだけスクロール
+  function fmSections(s) {
+    var secs = [], cur = null, body = String(s.body || "");
+    body.split("\n").forEach(function (l) {
+      if (l.charAt(0) === "【") { cur = { h: l, lines: [], label: fmLabel(l) }; secs.push(cur); }
+      else if (cur) cur.lines.push(l);
+    });
+    if (!secs.length) secs.push({ h: s.title || "本文", lines: body.split("\n"), label: s.title || "本文" });
+    return secs;
+  }
+  function fmLabel(h) {
+    var t = h.replace(/^【/, "").replace(/】[\s\S]*$/, "").replace(/（[^）]*）/g, "");
+    t = t.replace(/を聞かれたら$/, "").replace(/と終わりのあいさつ$/, "").replace(/の使い方$/, "").replace(/の仕事$/, "")
+      .replace(/の経験$/, "").replace(/の流れ$/, "").replace(/なこと$/, "").replace(/のこと$/, "").trim();
+    if (!t) t = h;
+    return t.length > 10 ? t.slice(0, 10) + "…" : t;
+  }
+  // practice＝練習：▶の行だけ出し、続きの文は押すと出る（字の大きさは、全部出したときに合わせたまま）
+  function fmBlocksHTML(lines, practice) {
+    var out = [], blk = null, gap = false;
+    lines.forEach(function (l) {
+      if (!l.trim()) { blk = null; gap = true; return; }
+      var c = l.charAt(0);
+      if (!blk || c === "◆" || (c === "▶" && !blk.onlySub)) { blk = { gap: gap && out.length > 0, rows: [], onlySub: c === "◆", cue: -1 }; out.push(blk); gap = false; }
+      else if (c === "▶") blk.onlySub = false;
+      if (c === "▶" && blk.cue < 0) blk.cue = blk.rows.length;
+      blk.rows.push(c === "▶" ? '<span class="fm-cue">' + esc(l) + "</span>" : c === "◆" ? '<span class="fm-sub">' + esc(l) + "</span>" : esc(l));
+    });
+    return out.map(function (b) {
+      var g = b.gap ? " gap" : "";
+      if (practice && b.cue >= 0 && b.rows.length > b.cue + 1) {
+        return '<button type="button" class="fm-pb' + g + '" data-fm-reveal aria-expanded="false">' + b.rows.slice(0, b.cue + 1).join("<br>") +
+          '<span class="fm-hint">（押すと続き）</span><span class="fm-rest"><br>' + b.rows.slice(b.cue + 1).join("<br>") + "</span></button>";
+      }
+      return '<div class="fm-blk' + g + '">' + b.rows.join("<br>") + "</div>";
+    }).join("");
+  }
+  function fmFit() {
+    var main = $("fm-main"), box = $("fm-box");
+    if (!main || !box || $("fullmemo").hidden) return;
+    main.classList.remove("scroll");
+    var cs = getComputedStyle(main);
+    var H = main.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var W = main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var wide = W >= 860, size;
+    function tryFit(cols, px) {
+      box.style.fontSize = px + "px";
+      box.style.columnCount = cols > 1 ? String(cols) : "";
+      box.style.height = cols > 1 ? H + "px" : "";
+      return cols > 1 ? box.scrollWidth <= box.clientWidth + 1 : box.scrollHeight <= H + 1;
+    }
+    for (size = wide ? 30 : 22; size >= (wide ? 22 : 16); size--) if (tryFit(1, size)) return;
+    if (wide) for (size = 26; size >= 16; size--) if (tryFit(2, size)) return;
+    tryFit(1, 16);
+    main.classList.add("scroll");
+  }
+  function fmRender() {
+    var st = S.fm;
+    if (!st) return;
+    var sec = st.secs[st.i], many = st.secs.length > 1;
+    $("fm-bar").hidden = !many;
+    $("fm-bar").innerHTML = st.secs.map(function (x, i) {
+      return '<button type="button" class="fm-chip" role="tab" aria-selected="' + (i === st.i) + '" data-fm-go="' + i + '">' + esc(x.label) + "</button>";
+    }).join("");
+    $("fm-box").innerHTML = '<h2 class="fm-title" id="fm-title">' + esc(sec.h) + "</h2>" + fmBlocksHTML(sec.lines);
+    $("fm-pos").textContent = (st.i + 1) + " / " + st.secs.length;
+    $("fm-prev").hidden = $("fm-next").hidden = $("fm-pos").hidden = !many;
+    $("fm-prev").disabled = st.i === 0;
+    $("fm-next").disabled = st.i === st.secs.length - 1;
+    $("fm-main").scrollTop = 0;
+    fmFit();
+    var pr = !!S.fmPractice;
+    $("fm-pr").setAttribute("aria-pressed", String(pr));
+    $("fm-pr").textContent = pr ? "練習中" : "練習";
+    if (pr) $("fm-box").innerHTML = '<h2 class="fm-title" id="fm-title">' + esc(sec.h) + "</h2>" + fmBlocksHTML(sec.lines, true);
+    var on = $("fm-bar").querySelector('[aria-selected="true"]');
+    if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+  function openFull() {
+    var s = S.sr && findBy(S.shorui, S.sr.id);
+    if (!s) return;
+    var secs = fmSections(s), keep = S.fmPos ? S.fmPos[s.id] : null;
+    S.fm = { id: s.id, secs: secs, i: typeof keep === "number" && keep < secs.length ? keep : 0, back: document.activeElement };
+    $("fullmemo").hidden = false;
+    document.documentElement.classList.add("fm-on");
+    var el = $("fullmemo");
+    $("fm-fs").hidden = !(document.fullscreenEnabled && el.requestFullscreen);
+    $("fm-fs").textContent = document.fullscreenElement ? "広げるのをやめる" : "画面全体に広げる";
+    fmRender();
+    try { $("fm-close").focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+  }
+  function fmGo(i) {
+    var st = S.fm;
+    if (!st) return;
+    i = Math.max(0, Math.min(st.secs.length - 1, i));
+    if (i === st.i) return;
+    st.i = i;
+    S.fmPos = S.fmPos || {};
+    S.fmPos[st.id] = i;
+    fmRender();
+  }
+  function closeFull() {
+    if (!S.fm) return;
+    if (document.fullscreenElement && document.exitFullscreen) { document.exitFullscreen().catch(function () { /* ignore */ }); }
+    $("fullmemo").hidden = true;
+    document.documentElement.classList.remove("fm-on");
+    var b = S.fm.back;
+    S.fm = null;
+    if (b && document.body.contains(b) && typeof b.focus === "function") { try { b.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  }
+  function fmToggleFs() {
+    var el = $("fullmemo");
+    if (document.fullscreenElement) { document.exitFullscreen().catch(function () { /* ignore */ }); return; }
+    if (el.requestFullscreen) el.requestFullscreen().catch(function () { toast("画面全体に広げられませんでした。F11 キーでも広げられます"); });
   }
   function renderSr() {
     var st = S.sr;
@@ -1283,8 +1522,8 @@ import { firebaseConfig } from "./config.js";
     if (!s) { closeSheets(); return; }
     showSrView(srBackHTML() + '<div class="sr-co">' + logoHTML(s.company, "s") + "<b>" + esc(dispName(s.company)) + "</b></div>" +
       (s.note ? '<p class="sr-note">' + esc(s.note) + "</p>" : "") +
-      '<div class="sr-acts"><button type="button" class="primary" data-srcopy>本文をコピー</button>' + (writable() ? '<button type="button" class="ghost" data-sredit>書き換える</button>' : "") + "</div>" +
-      '<div class="dsec"><p class="sr-body">' + esc(s.body || "（本文なし）") + '</p><p class="sr-count">' + bodyCount(s.body) + "字（改行をのぞく）</p></div>", s.title || "応募書類");
+      '<div class="sr-acts"><button type="button" class="ghost" data-srfull>全画面で見る</button><button type="button" class="primary" data-srcopy>本文をコピー</button>' + (writable() ? '<button type="button" class="ghost" data-sredit>書き換える</button>' : "") + "</div>" +
+      '<div class="dsec"><p class="sr-body">' + srBodyHTML(s.body) + '</p><p class="sr-count">' + bodyCount(s.body) + "字（改行をのぞく）</p></div>", s.title || "応募書類");
   }
   function openSr(st, back) {
     S.sr = st;
@@ -1308,6 +1547,7 @@ import { firebaseConfig } from "./config.js";
     if (!$("srsheet").hidden) { /* 同じシートの中で切り替える */ } else { S.srBack = backFrom(); openSheet("srsheet"); }
     S.sr = { mode: "edit", id: id || null };
     S.delArm = false;
+    srHeadBack(false);
     $("sr-title").textContent = s ? "書き換える" : "応募書類を足す";
     $("sr-view").hidden = true;
     $("sr-form").hidden = false;
@@ -2084,7 +2324,23 @@ import { firebaseConfig } from "./config.js";
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
   }
+  // 表示（端末どおり・明るい・暗い）。この端末の localStorage に shukatsu-theme で置く（ほかのアプリと名前を分ける）
+  function getTheme() { try { var t = localStorage.getItem("shukatsu-theme"); return t === "dark" || t === "light" ? t : "auto"; } catch (e) { return "auto"; } }
+  function applyTheme(t) {
+    var root = document.documentElement;
+    if (t === "dark" || t === "light") root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+      var dk = /dark/.test(m.getAttribute("media") || "");
+      m.setAttribute("content", t === "dark" ? "#000000" : t === "light" ? "#F2F2F7" : dk ? "#000000" : "#F2F2F7");
+    });
+    document.querySelectorAll("[data-theme-set]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-set") === t)); });
+  }
+  function setTheme(t) {
+    try { if (t === "dark" || t === "light") localStorage.setItem("shukatsu-theme", t); else localStorage.removeItem("shukatsu-theme"); } catch (e) {}
+    applyTheme(t);
+  }
   function openSettings() {
+    applyTheme(getTheme());
     $("set-who").textContent = S.email ? S.email + " でログインしています。" : "";
     $("set-msg").textContent = "";
     pendingRestore = null;
@@ -2156,9 +2412,16 @@ import { firebaseConfig } from "./config.js";
         if (merge && !existsNow(path)) { skipped++; return; }
         items.push({ path: path, data: data });
       });
-      if (!items.length) throw new Error(skipped ? "nothing" : "empty");
       var inFile = {}, dels = [];
       items.forEach(function (x) { inFile[x.path] = true; });
+      // remove：ファイルで名前を挙げたものを消す（今あるものだけ。ロゴは消さない）
+      var rm = [];
+      if (Array.isArray(j.remove)) j.remove.forEach(function (p) {
+        if (typeof p !== "string" || !BACKUP_PATH.test(p) || p === "meta/logos" || inFile[p] || !existsNow(p)) return;
+        var k = p.split("/"), x = findBy(k[0] === "apps" ? S.apps : k[0] === "jobs" ? S.jobs : k[0] === "jibun" ? S.jibun : S.shorui, k[1]);
+        if (!dels.some(function (d) { return d.path === p; })) rm.push({ path: p, name: k[0] === "shorui" ? dispName(x.company) + "の" + x.title : k[0] === "jibun" ? x.title : dispName(x.company) });
+      });
+      if (!items.length && !rm.length) throw new Error(skipped ? "nothing" : "empty");
       if (replace) {
         // 入れ替えるのは、ファイルに入っている種類だけ（素材だけのファイルで、応募の記録や求人を消さない）
         var kinds = {};
@@ -2168,14 +2431,16 @@ import { firebaseConfig } from "./config.js";
         if (kinds.jibun) S.jibun.forEach(function (x) { if (!inFile["jibun/" + x.id]) dels.push({ path: "jibun/" + x.id, name: x.title }); });
         if (kinds.shorui) S.shorui.forEach(function (x) { if (!inFile["shorui/" + x.id]) dels.push({ path: "shorui/" + x.id, name: dispName(x.company) + "の" + x.title }); });
       }
-      pendingRestore = { items: items, merge: merge, replace: replace, dels: dels.map(function (x) { return x.path; }) };
+      rm = rm.filter(function (x) { return !dels.some(function (d) { return d.path === x.path; }); });
+      pendingRestore = { items: items, merge: merge, replace: replace, dels: dels.map(function (x) { return x.path; }).concat(rm.map(function (x) { return x.path; })), rmCount: rm.length };
       var sum = summaryOf(items.map(function (x) { return x.path; }));
-      msg.textContent = replace
+      var rmText = rm.length ? "\nこのファイルで消すもの：" + rm.slice(0, 5).map(function (x) { return x.name; }).join("、") + (rm.length > 5 ? "など" : "") + "（" + rm.length + "件）" : "";
+      msg.textContent = (!items.length ? "このファイルは、消すものだけが入っています。\n「読み込む」を押すと消します。" : replace
         ? sum + "が入っています。\n「読み込む」を押すと、今の記録をこのファイルの内容に入れ替えます。" +
           (dels.length ? "\n今入っているもののうち、このファイルにない" + dels.length + "件（" + dels.slice(0, 5).map(function (x) { return x.name; }).join("、") + (dels.length > 5 ? "など" : "") + "）は消えます。" : "")
         : merge
         ? sum + "に、書き足す内容が入っています。" + (skipped ? "（まだ入っていない" + skipped + "件は飛ばします）" : "") + "\n「読み込む」を押すと書き足します。ほかの内容はそのままです。"
-        : sum + "が入っています。\n「読み込む」を押すと入れます。同じ管理IDのものはファイルの内容で上書きされ、ほかのものはそのまま残ります。";
+        : sum + "が入っています。\n「読み込む」を押すと入れます。同じ管理IDのものはファイルの内容で上書きされ、ほかのものはそのまま残ります。") + rmText;
       run.hidden = false;
     } catch (e) {
       msg.textContent = e && e.message === "other"
@@ -2206,7 +2471,8 @@ import { firebaseConfig } from "./config.js";
     }).then(function () {
       return dels.length ? db.deleteMany(dels) : null;
     }).then(function () {
-      msg.textContent = summaryOf(items.map(function (x) { return x.path; })) + (merge ? "に書き足しました。" : "を読み込みました。");
+      var rmc = pendingRestore.rmCount || 0;
+      msg.textContent = (items.length ? summaryOf(items.map(function (x) { return x.path; })) + (merge ? "に書き足しました。" : "を読み込みました。") : "") + (rmc ? (items.length ? "\n" : "") + rmc + "件を消しました。" : "");
       run.hidden = true;
       pendingRestore = null;
       $("paste-text").value = "";
@@ -2289,6 +2555,11 @@ import { firebaseConfig } from "./config.js";
     if (!tg || !tg.closest) return;
     if (!tg.closest("#addmenu") && !tg.closest("#open-add")) closeMenu();
     if ((t = tg.closest("[data-today]"))) { $(t.getAttribute("data-today")).value = today(); return; }
+    if ((t = tg.closest("[data-fm-go]"))) { fmGo(Number(t.getAttribute("data-fm-go"))); return; }
+    if ((t = tg.closest("[data-fm-reveal]"))) { var op = !t.classList.contains("open"); t.classList.toggle("open", op); t.setAttribute("aria-expanded", String(op)); return; }
+    if ((t = tg.closest("[data-soonfull]"))) { var sd = findBy(S.shorui, t.getAttribute("data-soonfull")); openSr({ mode: "view", id: t.getAttribute("data-soonfull") }, sd ? { co: coKey(sd.company) } : null); openFull(); return; }
+    if (tg.closest("[data-jbfold]")) { S.jbEndOpen = !S.jbEndOpen; render(); return; }
+    if (tg.closest("[data-srfull]")) { openFull(); return; }
     if (tg.closest("[data-close]")) { closeSheets(); return; }
     if ((t = tg.closest("[data-pick]"))) { togglePick(t.getAttribute("data-pick"), t); return; }
     if ((t = tg.closest("[data-app]"))) { openApp(t.getAttribute("data-app")); return; }
@@ -2310,6 +2581,7 @@ import { firebaseConfig } from "./config.js";
     if ((t = tg.closest("[data-srco]"))) { openSr({ mode: "co", key: t.getAttribute("data-srco") }, null); return; }
     if ((t = tg.closest("[data-newsr]"))) { closeMenu(); openSrEdit(null, t.getAttribute("data-newsr")); return; }
     if (tg.closest("[data-sredit]")) { if (S.sr && S.sr.id) { var keep = S.srBack; openSrEdit(S.sr.id); S.srBack = keep; } return; }
+    var th0 = tg.closest("[data-theme-set]"); if (th0) { setTheme(th0.getAttribute("data-theme-set")); return; }
     if (tg.closest("[data-srcopy]")) { var s0 = S.sr && findBy(S.shorui, S.sr.id); if (s0) copyText(s0.body, "本文"); return; }
     if (tg.closest("[data-srback]")) { srBack(); return; }
     if (tg.closest("[data-new-app]")) { closeMenu(); openApp(null); return; }
@@ -2341,10 +2613,31 @@ import { firebaseConfig } from "./config.js";
   $("open-set").addEventListener("click", openSettings);
   $("scrim").addEventListener("click", closeSheets);
   document.addEventListener("keydown", function (e) {
+    if (S.fm) {
+      var k = e.key, sc = $("fm-main").classList.contains("scroll");
+      if (k === "Escape") { e.preventDefault(); closeFull(); return; }
+      if (k === "ArrowRight" || k === "PageDown" || (k === "ArrowDown" && !sc)) { e.preventDefault(); fmGo(S.fm.i + 1); return; }
+      if (k === "ArrowLeft" || k === "PageUp" || (k === "ArrowUp" && !sc)) { e.preventDefault(); fmGo(S.fm.i - 1); return; }
+      if (k === "Home") { e.preventDefault(); fmGo(0); return; }
+      if (k === "End") { e.preventDefault(); fmGo(S.fm.secs.length - 1); return; }
+      return;
+    }
     if (e.key !== "Escape") return;
     if (!$("addmenu").hidden) { closeMenu(); $("open-add").focus(); return; }
     if (!$("scrim").hidden) closeSheets();
   });
+  $("fm-prev").addEventListener("click", function () { if (S.fm) fmGo(S.fm.i - 1); });
+  $("fm-next").addEventListener("click", function () { if (S.fm) fmGo(S.fm.i + 1); });
+  $("fm-close").addEventListener("click", closeFull);
+  $("fm-fs").addEventListener("click", fmToggleFs);
+  $("fm-pr").addEventListener("click", function () { S.fmPractice = !S.fmPractice; if (S.fm) fmRender(); });
+  document.addEventListener("fullscreenchange", function () {
+    if (!S.fm) return;
+    $("fm-fs").textContent = document.fullscreenElement ? "広げるのをやめる" : "画面全体に広げる";
+    requestAnimationFrame(fmRender);
+  });
+  var fmRaf = 0;
+  window.addEventListener("resize", function () { if (!S.fm) return; cancelAnimationFrame(fmRaf); fmRaf = requestAnimationFrame(fmRender); });
   $("backup-save").addEventListener("click", backupSave);
   $("csv-apps").addEventListener("click", csvApps);
   $("csv-jobs").addEventListener("click", csvJobs);
