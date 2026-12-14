@@ -466,6 +466,10 @@ html.fm-on, html.fm-on body { overflow: hidden; }
 .fm-pb.open .fm-rest { display: inline; }
 .fm-pb.open .fm-hint { display: none; }
 .fm-hint { margin-left: .5em; font-size: max(14px, .6em); font-weight: 400; color: var(--sub); }
+/* v14：練習は面接官の質問だけを出す */
+.fm-qlab { display: inline-block; font-size: max(14px, .6em); font-weight: 700; color: var(--sub); }
+.fm-qtext { font-weight: 800; }
+.fm-qblk .fm-hint { display: block; margin: .3em 0 0; }
 /* 書類のシートの上の「‹ 一覧」（スクロールしても残る） */
 .sr-hback { flex: none; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin-left: -10px; padding: 0 10px; border: 0; background: none; color: var(--blue); font-size: 17px; }
 .sr-hback svg { width: 14px; height: 14px; transform: rotate(180deg); }
@@ -806,7 +810,7 @@ html.fm-on, html.fm-on body { overflow: hidden; }
       <button type="button" class="fm-btn fm-sm" id="fm-bigger" aria-label="字を大きく">字 ＋</button>
     </span>
     <button type="button" class="fm-btn" id="fm-cam" aria-pressed="false" title="文字を画面の上の真ん中（カメラの真下）に、1かたまりずつ出します。スペースや → で次へ">カメラ表示</button>
-    <button type="button" class="fm-btn" id="fm-pr" aria-pressed="false" title="▶の行だけ出します。押すと続きの文が出ます">練習</button>
+    <button type="button" class="fm-btn" id="fm-pr" aria-pressed="false" title="面接官の質問だけ出します。答えたあとに押すと、答えが出ます">練習</button>
     <button type="button" class="fm-btn" id="fm-fs" hidden>画面全体に広げる</button>
     <button type="button" class="fm-btn fm-close" id="fm-close">閉じる</button>
   </div>
@@ -1437,7 +1441,69 @@ import { firebaseConfig } from "./config.js";
     if (!t) t = h;
     return t.length > 10 ? t.slice(0, 10) + "…" : t;
   }
-  // practice＝練習：▶の行だけ出し、続きの文は押すと出る（字の大きさは、全部出したときに合わせたまま）
+  // v14：練習＝面接官の質問だけ出す。質問は見出し（【】の中）から決める。◆の行は深掘りの質問としてそのまま出す
+  var FM_Q = [
+    [/自己紹介/, "自己紹介をお願いします。"],
+    [/志望動機|希望した理由/, "志望動機を教えてください。"],
+    [/なぜ事務/, "なぜ事務のお仕事を希望されるのですか。"],
+    [/職場体験の目標/, "職場体験の目標を教えてください。"],
+    [/前職/, "前職では、どのようなお仕事をされていましたか。"],
+    [/リモート|在宅/, "リモートで働いた経験はありますか。"],
+    [/就労移行|移行支援|訓練/, "就労移行支援では、どのようなことに取り組んでいますか。"],
+    [/経歴|学歴|ブランク/, "これまでのご経歴を教えてください。"],
+    [/強み|長所|セールスポイント/, "あなたの強みを教えてください。"],
+    [/苦手|弱み|短所/, "苦手なことを教えてください。"],
+    [/障害|配慮|体調/, "障害の状況と、必要な配慮について教えてください。"],
+    [/スカウト/, "スカウトの仕事について、どのように考えますか。"],
+    [/AI|ＡＩ|生成/, "生成AIは、どのように使っていますか。"],
+    [/働き方|勤務/, "希望する働き方を教えてください。"],
+    [/通勤|時期/, "通勤や、体験の時期は大丈夫ですか。"],
+    [/これから|今後|将来/, "今後、どのように働いていきたいですか。"],
+    [/逆質問|質問/, "最後に、何か質問はありますか。"],
+    [/会社のこと|会社について|企業研究/, "当社について、ご存じのことを教えてください。"],
+    [/当日|流れ|あいさつ/, "（面接が始まりました。最初のあいさつから）"]
+  ];
+  function fmQuestion(sec) {
+    var h = String(sec.h || ""), m = h.match(/^【([^】]*)】/), t = m ? m[1] : h;
+    if (/言わない|話さない/.test(t)) return null;
+    for (var i = 0; i < FM_Q.length; i++) if (FM_Q[i][0].test(t)) return FM_Q[i][1];
+    return "「" + (t.replace(/（[^）]*）/g, "").trim() || sec.label) + "」について聞かれたら";
+  }
+  function fmRowsHTML(lines) {
+    var out = [], gap = false;
+    lines.forEach(function (l) {
+      if (!l.trim()) { gap = out.length > 0; return; }
+      var c = l.charAt(0);
+      out.push((gap ? "<br>" : "") + (c === "▶" ? '<span class="fm-cue">' + esc(l) + "</span>" : c === "◆" ? '<span class="fm-sub">' + esc(l) + "</span>" : esc(l)));
+      gap = false;
+    });
+    return out.join("<br>");
+  }
+  function fmQHead(q) { return '<span class="fm-qlab">面接官の質問</span><br><span class="fm-qtext">' + esc(q) + "</span>"; }
+  // 質問（見出しから）と、◆の深掘りごとに、押すと答えが出るボタンにする。言わないことなど質問でない話題は、そのまま出す
+  function fmPracticeHTML(sec) {
+    var q = fmQuestion(sec);
+    if (q === null) return fmBlocksHTML(sec.lines);
+    var segs = [{ q: q, sub: false, lines: [] }];
+    sec.lines.forEach(function (l) {
+      if (l.charAt(0) === "◆") segs.push({ q: l, sub: true, lines: [] });
+      else segs[segs.length - 1].lines.push(l);
+    });
+    return segs.map(function (g, n) {
+      var head = g.sub ? '<span class="fm-sub">' + esc(g.q) + "</span>" : fmQHead(g.q), rows = fmRowsHTML(g.lines), gp = n ? " gap" : "";
+      if (!rows) return '<div class="fm-blk' + gp + '">' + head + "</div>";
+      return '<button type="button" class="fm-pb' + gp + '" data-fm-reveal aria-expanded="false">' + head +
+        '<span class="fm-hint">（答えたら、押して答えを見る）</span><span class="fm-rest"><br>' + rows + "</span></button>";
+    }).join("");
+  }
+  // 練習で答えを出して1画面に入らなくなったら、1列にしてスクロールにする
+  function fmPracFit() {
+    if (!S.fm || S.fmCam) return;
+    var d = fmDims(), box = $("fm-box"), main = $("fm-main");
+    var two = !!box.style.columnCount;
+    var fits = two ? box.scrollWidth <= box.clientWidth + 1 : box.scrollHeight <= d.H + 1;
+    if (!fits) { box.style.columnCount = ""; box.style.height = ""; main.classList.add("scroll"); }
+  }
   function fmBlocksHTML(lines, practice) {
     var out = [], blk = null, gap = false;
     lines.forEach(function (l) {
@@ -1476,7 +1542,7 @@ import { firebaseConfig } from "./config.js";
     box.style.height = cols > 1 ? d.H + "px" : "";
     return cols > 1 ? box.scrollWidth <= box.clientWidth + 1 : box.scrollHeight <= d.H + 1;
   }
-  function fmSecHTML(sec, practice) { return '<h2 class="fm-title" id="fm-title">' + esc(sec.h) + "</h2>" + fmBlocksHTML(sec.lines, practice); }
+  function fmSecHTML(sec, practice) { return '<h2 class="fm-title" id="fm-title">' + esc(sec.h) + "</h2>" + (practice ? fmPracticeHTML(sec) : fmBlocksHTML(sec.lines)); }
   function fmColsFor(d, px) { return fmTry(d, 1, px) ? 1 : d.wide && fmTry(d, 2, px) ? 2 : 0; }
   function fmCalcSize() {
     var st = S.fm;
@@ -1548,7 +1614,12 @@ import { firebaseConfig } from "./config.js";
   function fmCamSecBlocks(i) {
     var sec = S.fm.secs[i];
     if (!sec.blocks) sec.blocks = fmCamBlocks(sec.lines);
-    return sec.blocks;
+    if (!S.fmPractice) return sec.blocks;
+    if (!sec.pblocks) {
+      var q = fmQuestion(sec);
+      sec.pblocks = q === null ? sec.blocks : [{ rows: [q], q: true, onlySub: false, cue: -1 }].concat(sec.blocks);
+    }
+    return sec.pblocks;
   }
   // 次・前：話題の終わりまで来たら、次の話題の最初のかたまりへ（前は、前の話題の最後のかたまりへ）
   function fmCamStep(dir) {
@@ -1574,12 +1645,15 @@ import { firebaseConfig } from "./config.js";
     if (!(st.b >= 0 && st.b < blocks.length)) st.b = st.b < 0 ? 0 : Math.max(0, blocks.length - 1);
     var b = blocks[st.b], pr = !!S.fmPractice, d = fmDims(), px = fmCamCap(d.wide), box = $("fm-box");
     var body;
-    if (pr && b.cue >= 0 && b.rows.length > b.cue + 1) {
-      body = '<button type="button" class="fm-pb" data-fm-reveal aria-expanded="false">' + b.rows.slice(0, b.cue + 1).map(fmCamRow).join("<br>") +
-        '<span class="fm-hint">（スペースで続き）</span><span class="fm-rest"><br>' + b.rows.slice(b.cue + 1).map(fmCamRow).join("<br>") + "</span></button>";
+    if (pr && b.q) {
+      body = '<div class="fmc-blk fm-qblk">' + fmQHead(b.rows[0]) + '<span class="fm-hint">（答えたら、スペースで答えを見る）</span></div>';
+    } else if (pr && b.rows[0].charAt(0) === "◆" && b.rows.length > 1) {
+      body = '<button type="button" class="fm-pb" data-fm-reveal aria-expanded="false">' + fmCamRow(b.rows[0]) +
+        '<span class="fm-hint">（答えたら、スペースで答え）</span><span class="fm-rest"><br>' + b.rows.slice(1).map(fmCamRow).join("<br>") + "</span></button>";
     } else body = '<div class="fmc-blk">' + b.rows.map(fmCamRow).join("<br>") + "</div>";
-    var nx = "";
-    if (st.b < blocks.length - 1) nx = "次：" + blocks[st.b + 1].rows[0];
+    var nx = "", nb = blocks[st.b + 1];
+    // 練習中は、次の答えの言い出しを先に見せない（次が◆の深掘りの質問なら出す）
+    if (nb) nx = !pr || nb.rows[0].charAt(0) === "◆" ? "次：" + nb.rows[0] : "";
     else if (st.i < st.secs.length - 1) nx = "次の話題：" + st.secs[st.i + 1].label;
     box.style.fontSize = px + "px";
     box.style.columnCount = "";
@@ -1632,7 +1706,7 @@ import { firebaseConfig } from "./config.js";
     var pr = !!S.fmPractice;
     $("fm-pr").setAttribute("aria-pressed", String(pr));
     $("fm-pr").textContent = pr ? "練習中" : "練習";
-    if (pr) $("fm-box").innerHTML = fmSecHTML(sec, true);
+    if (pr) { $("fm-box").innerHTML = fmSecHTML(sec, true); fmPracFit(); }
     var on = $("fm-bar").querySelector('[aria-selected="true"]');
     if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
@@ -2727,7 +2801,7 @@ import { firebaseConfig } from "./config.js";
     if (!tg.closest("#addmenu") && !tg.closest("#open-add")) closeMenu();
     if ((t = tg.closest("[data-today]"))) { $(t.getAttribute("data-today")).value = today(); return; }
     if ((t = tg.closest("[data-fm-go]"))) { fmGo(Number(t.getAttribute("data-fm-go"))); return; }
-    if ((t = tg.closest("[data-fm-reveal]"))) { var op = !t.classList.contains("open"); t.classList.toggle("open", op); t.setAttribute("aria-expanded", String(op)); return; }
+    if ((t = tg.closest("[data-fm-reveal]"))) { var op = !t.classList.contains("open"); t.classList.toggle("open", op); t.setAttribute("aria-expanded", String(op)); fmPracFit(); return; }
     if ((t = tg.closest("[data-soonfull]"))) { var sd = findBy(S.shorui, t.getAttribute("data-soonfull")); openSr({ mode: "view", id: t.getAttribute("data-soonfull") }, sd ? { co: coFam(sd.company) } : null); openFull(); return; }
     if (tg.closest("[data-jbfold]")) { S.jbEndOpen = !S.jbEndOpen; render(); return; }
     if (tg.closest("[data-srfull]")) { openFull(); return; }
@@ -2817,7 +2891,7 @@ import { firebaseConfig } from "./config.js";
   });
   $("fm-close").addEventListener("click", closeFull);
   $("fm-fs").addEventListener("click", fmToggleFs);
-  $("fm-pr").addEventListener("click", function () { S.fmPractice = !S.fmPractice; if (S.fm) fmRender(); });
+  $("fm-pr").addEventListener("click", function () { S.fmPractice = !S.fmPractice; if (S.fm) { S.fm.b = 0; fmRender(); } });
   document.addEventListener("fullscreenchange", function () {
     if (!S.fm) return;
     $("fm-fs").textContent = document.fullscreenElement ? "広げるのをやめる" : "画面全体に広げる";
