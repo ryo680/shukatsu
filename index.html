@@ -33,6 +33,7 @@
   --green: #1E7A34; --green-tint: #E1F3E5;
   --purple: #7B3FC6; --red: #C4271E;
   --chip: #E5E5EA; --chip-ink: #3A3A3C;
+  --sum-a: #EAF1FF; --sum-b: #F3EAFE; --sum-bd: #D3DCF3; --sum-ink: #3B3699; --sum-sub: #5A5A63; --purple-tint: #EFE6FA;
   --glass: rgba(249, 249, 251, .86); --glass-b: rgba(0, 0, 0, .08);
   --shadow: 0 8px 24px rgba(0, 0, 0, .12);
   --font: "Inter", "BIZ UDPGothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
@@ -49,12 +50,14 @@
     --green: #32D74B; --green-tint: #12301A;
     --purple: #C08BFF; --red: #FF6961;
     --chip: #2C2C2E; --chip-ink: #E5E5EA;
+    --sum-a: #16213D; --sum-b: #241838; --sum-bd: #343B5E; --sum-ink: #C4BEFF; --sum-sub: #B4B4BE; --purple-tint: #2B1F40;
     --glass: rgba(30, 30, 32, .86); --glass-b: rgba(255, 255, 255, .12);
     --shadow: 0 8px 24px rgba(0, 0, 0, .5);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
+  --sum-a: #16213D; --sum-b: #241838; --sum-bd: #343B5E; --sum-ink: #C4BEFF; --sum-sub: #B4B4BE; --purple-tint: #2B1F40;
   --bg: #000000; --card: #1C1C1E; --card2: #2C2C2E; --sheet: #000000; --field: #1C1C1E;
   --fill: #1C1C1E; --fill2: #3A3A3C; --seg-on: #636366; --tab-on: #2C2C2E;
   --sep: #38383A; --line: #8E8E93;
@@ -527,6 +530,82 @@ html.fm-on, html.fm-on body { overflow: hidden; }
   .tab-b span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .tab-b svg { width: 26px; height: 26px; }
 }
+
+/* ---------- いま（v15：ヘルスケアのインサイト風） ---------- */
+.ins-sum { margin: 0 16px 12px; padding: 16px; border-radius: 22px; background: linear-gradient(135deg, var(--sum-a) 0%, var(--sum-b) 100%); border: 1px solid var(--sum-bd); }
+.ins-sum-h { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; color: var(--sum-ink); }
+.ins-sum-h svg { width: 20px; height: 20px; flex: none; }
+.ins-sum-h small { margin-left: auto; font-size: 14px; font-weight: 400; color: var(--sum-sub); }
+.ins-sum p { margin-top: 8px; font-size: 17px; line-height: 1.65; }
+.ins-sum p b { font-weight: 700; }
+.kf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 16px 4px; }
+.kc { display: flex; flex-direction: column; align-items: stretch; min-height: 122px; padding: 13px 14px; border: 0; border-radius: 20px; background: var(--card); color: var(--text); text-align: left; font: inherit; }
+.kc-h { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.kc-h .ic { flex: none; width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; color: #fff; }
+.kc-h .ic svg { width: 15px; height: 15px; }
+.kc-v { margin-top: 8px; font-family: "Inter", var(--font); font-size: 27px; font-weight: 800; line-height: 1.15; }
+.kc-v small { margin-left: 2px; font-size: 16px; font-weight: 700; }
+.kc-d { margin-top: auto; padding-top: 6px; font-size: 14px; line-height: 1.4; color: var(--sub); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.c-sub { color: var(--sub); }
+.ins-h { display: flex; align-items: baseline; justify-content: space-between; margin: 18px 20px 10px; font-size: 20px; font-weight: 700; }
+.ins-h small { font-size: 14px; font-weight: 400; color: var(--sub); }
+.ins-hl { margin: 8px 0 4px; font-size: 21px; font-weight: 700; line-height: 1.4; }
+.ins-co { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 16px; font-weight: 700; }
+.ins-co .lg.lg-s { width: 32px; height: 32px; border-radius: 9px; font-size: 15px; }
+.ins-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ins-acts button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--tint); color: var(--blue); font: inherit; font-size: 15px; font-weight: 700; }
+.ins-acts button.solid { background: var(--bluebtn); color: #fff; }
+.ch .aside { margin-left: auto; font-size: 14px; font-weight: 400; color: var(--sub); }
+.wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 12px; text-align: center; }
+.wk span { font-size: 14px; color: var(--sub); }
+.wk span.t { color: var(--text); font-weight: 700; }
+.wk i { position: relative; display: block; height: 34px; border-radius: 9px; background: var(--fill2); }
+.wk i b { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; }
+.wk i.ev { background: var(--orange-tint); } .wk i.ev b { background: var(--orange); }
+.wk i.iv { background: var(--tint); } .wk i.iv b { background: var(--blue); }
+.wk i.dl { background: var(--purple-tint); } .wk i.dl b { background: var(--purple); }
+.wk em { font-style: normal; font-size: 14px; color: var(--sub); font-family: "Inter", var(--font); }
+.wk-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 14px; color: var(--sub); }
+.wk-key span { display: inline-flex; align-items: center; gap: 5px; }
+.wk-key i { width: 10px; height: 10px; border-radius: 50%; }
+.ins-sub { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--sep); font-size: 14px; font-weight: 700; color: var(--sub); }
+.ins-sub + .ev { border-top: 0; }
+.mr-ax, .mr { display: grid; grid-template-columns: 36px minmax(0, 1fr) 132px; gap: 10px; align-items: center; }
+.mr-ax { margin-top: 6px; font-size: 14px; color: var(--sub); }
+.mr-ax div { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; white-space: nowrap; }
+.mr { width: 100%; min-height: 52px; padding: 6px 0; border: 0; background: none; color: var(--text); text-align: left; font: inherit; }
+.mr b { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mr .pbar { margin-top: 0; }
+.tlb { position: relative; height: 30px; margin: 14px 10px 2px; }
+.tlb::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 6px; border-radius: 3px; background: var(--fill2); }
+.tlb .now { position: absolute; left: -8px; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--purple); border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--purple); }
+.tlb .mk { position: absolute; top: 5px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; border: 3px solid var(--purple); background: var(--card); }
+.tlb .mk.first { background: var(--purple); }
+.tlx { display: flex; justify-content: space-between; font-size: 14px; color: var(--sub); }
+.dlr { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 0; border: 0; border-top: 1px solid var(--sep); background: none; color: var(--text); text-align: left; font: inherit; }
+.dlr:first-of-type { border-top: 0; }
+.dlr b { flex: 1; min-width: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dlr .dl-d { flex: none; font-size: 14px; color: var(--sub); text-align: right; }
+.dlr .dl-d.near { color: var(--purple); font-weight: 700; }
+.ck { margin-top: 12px; border-top: 1px solid var(--sep); }
+.ck-r { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 4px 0; border: 0; border-bottom: 1px solid var(--sep); background: none; color: var(--text); text-align: left; font: inherit; font-size: 16px; }
+.ck-r:last-child { border-bottom: 0; }
+.ck-r i { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--green); }
+.ck-r i svg { width: 15px; height: 15px; }
+.ck-r i.no { background: none; border: 2px solid var(--line); }
+.ck-r em { margin-left: auto; font-style: normal; font-size: 14px; color: var(--sub); }
+.ck-r em.go { color: var(--blue); font-weight: 700; }
+.fy { display: flex; gap: 10px; overflow-x: auto; padding: 0 16px 4px; margin-bottom: 12px; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; }
+.fy::-webkit-scrollbar { display: none; }
+.fy-c { position: relative; flex: none; width: 204px; scroll-snap-align: start; }
+.fy-b { display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 100%; min-height: 150px; padding: 14px 44px 14px 14px; border: 0; border-radius: 20px; background: var(--card); color: var(--text); text-align: left; font: inherit; }
+.fy-b .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: #fff; margin-bottom: 10px; }
+.fy-b .ic svg { width: 20px; height: 20px; }
+.fy-b b { font-size: 16px; line-height: 1.4; }
+.fy-b small { margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--sub); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fy-x { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 22px; background: none; color: var(--sub); }
+.fy-x svg { width: 16px; height: 16px; }
+@media (min-width: 600px) { .kf { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 720px) {
   .lt { font-size: 38px; }
 }
@@ -1005,6 +1084,12 @@ import { firebaseConfig } from "./config.js";
 
   /* ---------- SHIGOTO：絵とロゴ ---------- */
   var ICON = {
+    spark: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7zM19 15l1 2.6 2.6 1-2.6 1L19 22l-1-2.4-2.6-1 2.6-1z"/></svg>',
+    flag: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h2v20H5zM8 3h11l-2.5 4.5L19 12H8z"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5z"/></svg>',
+    pen: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19l-5 1 1-5z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>', chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
     cal: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zm-2 7v10h14V9z"/></svg>',
     stack: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="3"/><path d="M5 6.5h14V8H5zM7 4h10v1.5H7z"/></svg>',
@@ -2007,28 +2092,231 @@ import { firebaseConfig } from "./config.js";
     return '<button type="button" class="jr" data-gojob="' + esc(j.id) + '"><span class="jr-t">' + logoHTML(j.company) + '<span class="nm"><b>' + esc(dispName(j.company)) + "</b>" +
       (j.role ? "<small>" + esc(j.role) + "</small>" : "") + "</span>" + (rl ? '<span class="rk">' + esc(rl) + "</span>" : "") + "</span>" + mxHTML(j) + "</button>";
   }
+  /* ---------- いま（v15：ヘルスケアのインサイト風） ----------
+     まとめの文 → 数字のカード4つ → くわしく（予定・選考の進み・紹介状の期限。近いものが上）→ 次にできること → 職場体験・応募予定・候補の求人。
+     面接・面談が今日か明日なら、面接のカードと準備のチェックがいちばん上に来る。まとめの文は AI ではなく、記録から決まった形で作る */
+  var PRAC_MEM = {}, FY_MEM = null;
+  function isIv(a) { var t = a.next || ""; return a.status === "面接予定" || a.status === "面談予定" || (/面[接談]/.test(t) && !/結果|連絡|メモ|準備|練習|日程/.test(t)); }
+  function memoFor(co) {
+    var docs = shoruiFor(co).filter(function (x) { return !/振り返り|前に読む/.test(x.title); });
+    return docs.filter(function (x) { return /面[接談]メモ/.test(x.title); })[0] || docs.filter(function (x) { return /面[接談]/.test(x.title); })[0] || null;
+  }
+  function preFor(co) { return shoruiFor(co).filter(function (x) { return /前に読む/.test(x.title); })[0] || null; }
+  function topicCount(x) { return (String(x.body || "").match(/^【/gm) || []).length; }
+  function pracGet() { var m = {}; try { m = JSON.parse(localStorage.getItem("shukatsu-prac") || "{}") || {}; } catch (e) { m = {}; } Object.keys(PRAC_MEM).forEach(function (k) { m[k] = PRAC_MEM[k]; }); return m; }
+  function pracMark(id) { if (!id) return; PRAC_MEM[id] = today(); try { var m = pracGet(); m[id] = today(); localStorage.setItem("shukatsu-prac", JSON.stringify(m)); } catch (e) { /* この端末に覚えられないときは、開いているあいだだけ */ } }
+  function fyHidden() {
+    var o = FY_MEM;
+    try { o = JSON.parse(localStorage.getItem("shukatsu-fy-hide") || "null") || FY_MEM; } catch (e) { o = FY_MEM; }
+    return o && o.d === today() && Array.isArray(o.ids) ? o.ids : [];
+  }
+  function fyHide(id) {
+    var ids = fyHidden().slice();
+    if (ids.indexOf(id) < 0) ids.push(id);
+    FY_MEM = { d: today(), ids: ids };
+    try { localStorage.setItem("shukatsu-fy-hide", JSON.stringify(FY_MEM)); } catch (e) { /* 開いているあいだだけ */ }
+  }
+  function mdJ(v) { var p = v.split("-"); return (+p[1]) + "月" + (+p[2]) + "日"; }
+  function addDays(v, n) { var p = v.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function kcHTML(attr, color, icon, label, val, unit, desc, aria) {
+    var tag = attr ? "button" : "div";
+    return "<" + tag + (attr ? ' type="button" ' + attr : "") + ' class="kc"' + (aria ? ' aria-label="' + esc(aria) + '"' : "") + '><span class="kc-h c-' + color[0] + '"><span class="ic" style="background:' + color[1] + '">' + ICON[icon] + "</span>" + esc(label) + "</span>" +
+      '<span class="kc-v">' + esc(val) + (unit ? "<small>" + esc(unit) + "</small>" : "") + '</span><span class="kc-d">' + esc(desc) + "</span></" + tag + ">";
+  }
+  function insCh(colorHex, icon, label, aside) {
+    return '<div class="ch"><span class="ic" style="background:' + colorHex + '">' + ICON[icon] + '</span><span class="c-' + label[0] + '">' + esc(label[1]) + "</span>" +
+      (aside ? (aside[0] ? '<button type="button" class="more" ' + aside[0] + ">" + esc(aside[1]) + ICON.chev + "</button>" : '<span class="aside">' + esc(aside[1]) + "</span>") : "") + "</div>";
+  }
+  function insData() {
+    var t = today(), ev = upcoming();
+    var apply = S.apps.filter(function (a) { return a.kind === "apply"; });
+    var going = sortApps(apply.filter(function (a) { var g = stGroup(a.status); return g === "going" || g === "naitei"; })).sort(function (a, b) { return stageOf(b.status) - stageOf(a.status); });
+    var plan = sortApps(apply.filter(function (a) { return stGroup(a.status) === "plan"; }));
+    var naitei = apply.filter(function (a) { return stGroup(a.status) === "naitei"; });
+    var dls = S.jobs.filter(function (j) { return j.deadline && j.applyState === "未応募" && j.listing !== "掲載終了" && daysFromToday(j.deadline) >= 0; })
+      .sort(function (a, b) { return a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : (a.company < b.company ? -1 : 1); });
+    var appEv = S.apps.filter(function (a) { return a.nextOn && stGroup(a.status) !== "done"; });
+    var ivs = sortApps(appEv.filter(function (a) { var n = daysFromToday(a.nextOn); return n >= 0 && n <= 7 && isIv(a); }));
+    var iv = ivs.filter(function (a) { return daysFromToday(a.nextOn) <= 1; })[0] || null;
+    var soon = ev.filter(function (x) { return x.n >= 0; });
+    var week = soon.filter(function (x) { return x.n <= 6; });
+    var lastApplied = apply.map(function (a) { return a.appliedOn; }).filter(Boolean).sort().pop() || "";
+    return { t: t, ev: ev, late: ev.filter(function (x) { return x.n < 0; }), soon: soon, week: week, going: going, plan: plan, naitei: naitei, dls: dls, ivs: ivs, iv: iv, lastApplied: lastApplied, appEv: appEv };
+  }
+  function insSummaryHTML(d) {
+    var out = [];
+    var b = function (x) { return "<b>" + esc(x) + "</b>"; };
+    if (d.iv) {
+      var n = daysFromToday(d.iv.nextOn), memo = memoFor(d.iv.company), pre = preFor(d.iv.company);
+      out.push(esc(relDay(n)) + "は、" + b(dispName(d.iv.company)) + "の「" + esc(d.iv.next || d.iv.status) + "」の日です。");
+      if (memo) out.push("面接メモ" + (pre ? "と「" + esc(pre.title) + "」" : "") + "は、下のカードからすぐ開けます。");
+    } else if (d.soon.length) {
+      var x = d.soon[0], same = d.soon.filter(function (y) { return y.date === x.date; });
+      var when = x.n <= 1 ? relDay(x.n) : mdJ(x.date);
+      if (same.length > 1) out.push(esc(when) + "の予定は" + same.length + "件です（" + same.map(function (y) { return esc(dispName(y.co)); }).join("、") + "）。");
+      else if (x.group) out.push(esc(when) + "は、紹介状の期限が" + esc(x.co.replace(/^紹介状の期限 /, "")) + "あります。");
+      else if (x.job) out.push(esc(when) + "は、" + b(dispName(x.co)) + "の紹介状の期限です。");
+      else out.push(esc(when) + "の予定は、" + b(dispName(x.co)) + "の「" + esc(x.what) + "」です。");
+    } else out.push("近い予定はありません。");
+    if (d.dls.length) {
+      var j = d.dls[0], jn = daysFromToday(j.deadline);
+      var told = !d.iv && d.soon.length && (d.soon[0].job === j.id || (d.soon[0].group && d.soon[0].date === j.deadline));
+      if (!told) out.push("紹介状の期限がいちばん近いのは、" + b(dispName(j.company)) + "（" + b(jn === 0 ? "今日まで" : mdJ(j.deadline) + "まで") + "）です。");
+    }
+    var gc = d.going.length - d.naitei.length;
+    if (gc > 0) out.push("選考中の会社は" + gc + "社です。");
+    if (d.naitei.length) out.push("内定の会社が" + d.naitei.length + "社あります。");
+    return '<section class="ins-sum" aria-label="きょうのまとめ"><p class="ins-sum-h">' + ICON.spark + "きょうのまとめ<small>記録から作った文</small></p><p>" + out.join("") + "</p></section>";
+  }
+  function insFiguresHTML(d) {
+    var cards = [], gc = d.going.length - d.naitei.length;
+    var lastTxt = d.lastApplied ? "最新の応募 " + mdOf(d.lastApplied) : "まだ応募の記録はありません";
+    if (d.iv) {
+      var n = daysFromToday(d.iv.nextOn), items = insPrepItems(d.iv), done = items.filter(function (x) { return x.ok; });
+      cards.push(kcHTML('data-app="' + esc(d.iv.id) + '"', ["blue", "#0062CC"], "chat", isIvTalk(d.iv) ? "面談" : "面接", relDay(n), "", (d.iv.next ? d.iv.next + "　" : "") + dispName(d.iv.company), null));
+      var memo = memoFor(d.iv.company);
+      cards.push(kcHTML(memo ? 'data-soonfull="' + esc(memo.id) + '"' : 'data-srco="' + esc(coFam(d.iv.company)) + '"', ["green", "#1E7A34"], "doc", "面接の準備", String(done.length), "/" + items.length,
+        done.length ? done.map(function (x) { return x.short; }).join("、") : "これから", "面接の準備　" + items.length + "つのうち" + done.length + "つ"));
+      cards.push(kcHTML('data-go="oubo"', ["blue", "#0062CC"], "stack", "選考中", String(gc), "社", lastTxt, null));
+      cards.push(kcHTML(d.week.length ? evAttr(d.week[0]) : "", ["orange", "#D9480F"], "cal", "この7日の予定", String(d.week.length), "件",
+        d.week.length ? d.week.slice(0, 3).map(function (x) { return mdOf(x.date); }).join("、") : "ありません", null));
+    } else {
+      var x = d.soon[0];
+      cards.push(kcHTML(x ? evAttr(x) : "", ["orange", "#D9480F"], "cal", "次の予定", x ? relDay(x.n) : "—", "", x ? dispName(x.co) + "　" + x.what : "近い予定はありません", x ? "次の予定　" + relDay(x.n) + "　" + dispName(x.co) + "　" + x.what : null));
+      var j = d.dls[0], jn = j ? daysFromToday(j.deadline) : 0;
+      cards.push(kcHTML(j ? 'data-gojob="' + esc(j.id) + '"' : "", ["purple", "#7B3FC6"], "flag", "紹介状の期限", j ? (jn === 0 ? "今日" : "あと" + jn) : "—", j && jn > 0 ? "日" : "",
+        j ? mdOf(j.deadline) + "　" + dispName(j.company) : "近い期限はありません", j ? "紹介状の期限　" + (jn === 0 ? "今日" : "あと" + jn + "日") + "　" + dispName(j.company) : null));
+      cards.push(kcHTML('data-go="oubo"', ["blue", "#0062CC"], "stack", "選考中", String(gc), "社", lastTxt, null));
+      var pn = d.plan.filter(function (a) { return a.nextOn && daysFromToday(a.nextOn) >= 0; })[0];
+      cards.push(kcHTML('data-go="oubo"', ["sub", "#5B6472"], "list", "応募予定", String(d.plan.length), "社",
+        pn ? "いちばん近い予定 " + mdOf(pn.nextOn) : d.plan.length ? dispName(d.plan[0].company) + (d.plan.length > 1 ? "ほか" : "") : "いまはありません", null));
+    }
+    return '<div class="kf">' + cards.join("") + "</div>";
+  }
+  function isIvTalk(a) { return a.status === "面談予定" || (/面談/.test(a.next || "") && !/面接/.test(a.next || "")); }
+  function insPrepItems(a) {
+    var memo = memoFor(a.company), pre = preFor(a.company), pr = memo ? pracGet()[memo.id] : "";
+    var items = [{ ok: !!memo, label: memo ? memo.title : "面接メモ", short: "メモ", em: memo ? (topicCount(memo) ? topicCount(memo) + "話題" : "") : "まだありません", attr: memo ? 'data-soonfull="' + esc(memo.id) + '"' : 'data-srco="' + esc(coFam(a.company)) + '"' }];
+    if (pre) items.push({ ok: true, label: pre.title, short: "前に読むこと", em: "", attr: 'data-sr="' + esc(pre.id) + '"' });
+    if (memo) items.push({ ok: !!pr && daysFromToday(pr) >= -7, label: "質問だけで練習", short: "練習", em: pr && daysFromToday(pr) >= -7 ? mdOf(pr) + " に練習" : "練習で開く", go: !(pr && daysFromToday(pr) >= -7), attr: 'data-soonprac="' + esc(memo.id) + '"' });
+    return items;
+  }
+  function insIvCardHTML(a) {
+    var n = daysFromToday(a.nextOn), memo = memoFor(a.company);
+    var items = insPrepItems(a);
+    return '<section class="card">' + insCh("#0062CC", "chat", ["blue", isIvTalk(a) ? "面談" : "面接"], ["", relDay(n) + "　" + fmtDate(a.nextOn)]) +
+      '<p class="ins-hl">' + esc(a.next || a.status) + '</p><p class="ins-co">' + logoHTML(a.company, "s") + "<span>" + esc(dispName(a.company)) + "</span></p>" +
+      '<div class="ins-acts">' + (memo ? '<button type="button" class="solid" data-soonfull="' + esc(memo.id) + '">面接メモを全画面で開く</button>' : "") +
+      '<button type="button" data-srco="' + esc(coFam(a.company)) + '">書類の一覧</button><button type="button" data-app="' + esc(a.id) + '">記録</button></div>' +
+      '<div class="ck">' + items.map(function (x) {
+        return '<button type="button" class="ck-r" ' + x.attr + '><i class="' + (x.ok ? "" : "no") + '">' + (x.ok ? ICON.check : "") + "</i><span>" + esc(x.label) + "</span>" + (x.em ? '<em class="' + (x.go ? "go" : "") + '">' + esc(x.em) + "</em>" : "") + "</button>";
+      }).join("") + "</div></section>";
+  }
+  function insWeekHTML(d) {
+    var cells = "", heads = "", nums = "", kinds = {}, aria = [];
+    d.week.forEach(function (x) {
+      var k = x.job || x.group ? "dl" : (x.app && isIv(findBy(S.apps, x.app) || {}) ? "iv" : "ev");
+      var cur = kinds[x.date];
+      kinds[x.date] = cur === "iv" || k === "iv" ? "iv" : cur === "ev" || k === "ev" ? "ev" : "dl";
+      aria.push(mdOf(x.date) + " " + dispName(x.co));
+    });
+    for (var i = 0; i < 7; i++) {
+      var day = addDays(d.t, i), p = day.split("-");
+      heads += '<span class="' + (i === 0 ? "t" : "") + '">' + WD[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + "</span>";
+      cells += '<i class="' + (kinds[day] || "") + '">' + (kinds[day] ? "<b></b>" : "") + "</i>";
+      nums += "<em>" + (+p[2]) + "</em>";
+    }
+    var used = {}; Object.keys(kinds).forEach(function (k) { used[kinds[k]] = 1; });
+    var key = [["iv", "面接・面談", "var(--blue)"], ["ev", "予定", "var(--orange)"], ["dl", "紹介状の期限", "var(--purple)"]].filter(function (k) { return used[k[0]]; });
+    return '<div class="wk" role="img" aria-label="この7日の予定：' + esc(aria.length ? aria.join("、") : "なし") + '">' + heads + cells + nums + "</div>" +
+      (key.length ? '<div class="wk-key" aria-hidden="true">' + key.map(function (k) { return '<span><i style="background:' + k[2] + '"></i>' + k[1] + "</span>"; }).join("") + "</div>" : "");
+  }
+  function insPlanCardHTML(d, skipApp) {
+    // 面接のカードを上に出しているときは、その予定は見出しにしない（グラフには出す）
+    var others = d.week.filter(function (y) { return !skipApp || y.app !== skipApp; });
+    var x = others[0], hl;
+    if (x) hl = x.job ? relDay(x.n) + "、紹介状の期限" : x.group ? relDay(x.n) + "、紹介状の期限が" + x.co.replace(/^紹介状の期限 /, "") : relDay(x.n) + "、" + x.what;
+    else hl = skipApp ? "この7日に、ほかの予定はありません" : "この7日に予定はありません";
+    var acts = "";
+    if (x && x.app) {
+      var a = findBy(S.apps, x.app);
+      acts = '<div class="ins-acts">' + (a && shoruiFor(a.company).length ? '<button type="button" data-srco="' + esc(coFam(a.company)) + '">書類を開く</button>' : "") + '<button type="button" data-app="' + esc(x.app) + '">記録を開く</button></div>';
+    } else if (x) acts = '<div class="ins-acts"><button type="button" ' + evAttr(x) + ">求人を開く</button></div>";
+    var rest = d.late.concat(d.soon.filter(function (y) { return y !== x && (!skipApp || y.app !== skipApp); })).slice(0, 6);
+    return '<section class="card">' + insCh("#D9480F", "cal", ["orange", "予定"], ["", "この7日"]) +
+      '<p class="ins-hl">' + esc(hl) + "</p>" + (x && !x.group ? '<p class="ins-co">' + logoHTML(x.co, "s") + "<span>" + esc(dispName(x.co)) + "</span></p>" : "") +
+      insWeekHTML(d) + acts +
+      (rest.length ? '<p class="ins-sub">このあとの予定</p>' + rest.map(evHTML).join("") : "") + "</section>";
+  }
+  function insProgCardHTML(d) {
+    var gc = d.going.length - d.naitei.length;
+    var hl = d.naitei.length ? "内定" + d.naitei.length + "社" + (gc ? "、選考中" + gc + "社です" : "です") : gc ? gc + "社が選考中です" : "いま選考中のものはありません";
+    return '<section class="card">' + insCh("#0062CC", "stack", ["blue", "選考の進み"], ['data-go="oubo"', "すべて"]) + '<p class="ins-hl">' + esc(hl) + "</p>" +
+      (d.going.length ? '<div class="mr-ax" aria-hidden="true"><span></span><span></span><div>' + ["応募", "選考", "面接", "内定"].map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div></div>" +
+        d.going.slice(0, 5).map(function (a) {
+          return '<button type="button" class="mr" data-app="' + esc(a.id) + '" aria-label="' + esc(dispName(a.company) + "　" + a.status) + '">' + logoHTML(a.company, "s") + "<b>" + esc(dispName(a.company)) + "</b>" + barHTML(stageOf(a.status)) + "</button>";
+        }).join("") : "") + "</section>";
+  }
+  function insDeadlineCardHTML(d) {
+    var list = d.dls.filter(function (j) { return daysFromToday(j.deadline) <= 30; });
+    if (!list.length) return "";
+    var j = list[0], n = daysFromToday(j.deadline);
+    var marks = list.slice(0, 4).map(function (x, i) { var p = Math.min(100, daysFromToday(x.deadline) / 30 * 100); return '<span class="mk' + (i === 0 ? " first" : "") + '" style="left:' + p.toFixed(1) + '%"></span>'; }).join("");
+    return '<section class="card">' + insCh("#7B3FC6", "flag", ["purple", "紹介状の期限"], ["", n === 0 ? "今日まで" : "あと" + n + "日"]) +
+      '<p class="ins-hl">' + esc(mdJ(j.deadline)) + "までに応募</p>" +
+      '<div class="tlb" role="img" aria-label="きょうから30日のうち、紹介状の期限の位置"><span class="now"></span>' + marks + "</div>" +
+      '<div class="tlx" aria-hidden="true"><span>きょう ' + esc(mdOf(d.t)) + "</span><span>" + esc(mdOf(addDays(d.t, 30))) + "</span></div>" +
+      list.slice(0, 4).map(function (x, i) {
+        var m = daysFromToday(x.deadline);
+        return '<button type="button" class="dlr" data-gojob="' + esc(x.id) + '">' + logoHTML(x.company, "s") + "<b>" + esc(dispName(x.company)) + '</b><span class="dl-d' + (i === 0 ? " near" : "") + '">' + esc(mdOf(x.deadline)) + "　" + (m === 0 ? "今日まで" : "あと" + m + "日") + "</span></button>";
+      }).join("") + "</section>";
+  }
+  function insForYou(d) {
+    var items = [], hid = fyHidden(), seen = {};
+    var add = function (it) { if (hid.indexOf(it.id) >= 0 || seen[it.id]) return; seen[it.id] = 1; items.push(it); };
+    d.ivs.forEach(function (a) {
+      var memo = memoFor(a.company); if (!memo) return;
+      var pr = pracGet()[memo.id];
+      if (pr && daysFromToday(pr) >= -3) return;
+      add({ id: "prac:" + memo.id, icon: "chat", color: "#0062CC", title: "質問だけで練習", sub: dispName(a.company) + "の" + memo.title + "（" + relDay(daysFromToday(a.nextOn)) + "）", attr: 'data-soonprac="' + esc(memo.id) + '"' });
+    });
+    d.appEv.forEach(function (a) {
+      var n = daysFromToday(a.nextOn);
+      if (n < 0 || n > 2 || !shoruiFor(a.company).length) return;
+      add({ id: "docs:" + coFam(a.company), icon: "doc", color: "#D9480F", title: "書類を見直す", sub: dispName(a.company) + "　" + relDay(n) + "の予定", attr: 'data-srco="' + esc(coFam(a.company)) + '"' });
+    });
+    d.dls.forEach(function (j) {
+      var n = daysFromToday(j.deadline);
+      if (n > 14) return;
+      add({ id: "job:" + j.id, icon: "flag", color: "#7B3FC6", title: "求人を見る", sub: dispName(j.company) + "　紹介状の期限 " + mdOf(j.deadline), attr: 'data-gojob="' + esc(j.id) + '"' });
+    });
+    var sec = S.jibun.filter(function (x) { return missCount(x) > 0; })[0];
+    if (sec) add({ id: "sec:" + sec.id, icon: "pen", color: "#5B6472", title: "素材に書き足す", sub: sec.title + "　書き足す " + missCount(sec), attr: 'data-sec="' + esc(sec.id) + '"' });
+    return items.slice(0, 4);
+  }
+  function insForYouHTML(d) {
+    var items = insForYou(d);
+    if (!items.length) return "";
+    return '<h2 class="ins-h">次にできること<small>× で今日は出さない</small></h2><div class="fy">' + items.map(function (it) {
+      return '<div class="fy-c"><button type="button" class="fy-b" ' + it.attr + '><span class="ic" style="background:' + it.color + '">' + ICON[it.icon] + "</span><b>" + esc(it.title) + "</b><small>" + esc(it.sub) + "</small></button>" +
+        '<button type="button" class="fy-x" data-fyhide="' + esc(it.id) + '" aria-label="' + esc(it.title + "（" + it.sub + "）") + 'を今日は出さない">' + ICON.x + "</button></div>";
+    }).join("") + "</div>";
+  }
   function renderIma(el) {
     if (!S.apps.length && !S.jobs.length) { el.innerHTML = titleHTML("ima") + emptyHTML(); return; }
-    var ev = upcoming();
-    var late = ev.filter(function (x) { return x.n < 0; });
-    var next = ev.filter(function (x) { return x.n >= 0; });
-    var html = titleHTML("ima");
-    if (next.length) html += ticketHTML(next[0]);
-    var rest = late.concat(next.slice(1));
-    if (rest.length || !next.length) {
-      html += '<section class="card">' + chHTML("#D9480F", "cal", ["orange", next.length ? "このあとの予定" : "近い予定"]) +
-        (rest.length ? rest.map(evHTML).join("") : quietHTML("近い予定はありません。記録の「次の予定日」に日付を入れると、ここに出ます。")) + "</section>";
-    }
-    var apply = S.apps.filter(function (a) { return a.kind === "apply"; });
-    var active = sortApps(apply.filter(function (a) { var g = stGroup(a.status); return g === "going" || g === "naitei"; }))
-      .sort(function (a, b) { return stageOf(b.status) - stageOf(a.status); });
-    html += '<section class="card">' + chHTML("#0062CC", "stack", ["blue", "選考の進み"], ['data-go="oubo"', "すべて"]) +
-      (active.length ? '<div class="stl" aria-hidden="true">' + STAGE_LABELS.map(function (s) { return "<span>" + s + "</span>"; }).join("") + "</div>" + active.slice(0, 5).map(prHTML).join("")
-        : quietHTML("いま選考中のものはありません。")) + "</section>";
+    var d = insData();
+    var plan = insPlanCardHTML(d, d.iv ? d.iv.id : null), prog = insProgCardHTML(d), dl = insDeadlineCardHTML(d);
+    // 並び順：面接・面談が今日か明日 → 面接のカードが先。期限が3日以内で、明日までの予定がない → 期限が先。この7日に予定がない → 選考の進みが先
+    var dl0 = d.dls[0] ? daysFromToday(d.dls[0].deadline) : 99, ev0 = d.soon[0] ? d.soon[0].n : 99;
+    var order;
+    if (d.iv) order = [insIvCardHTML(d.iv), plan, prog, dl];
+    else if (dl0 <= 3 && ev0 > 1) order = [dl, plan, prog];
+    else if (!d.week.length) order = [prog, dl, plan];
+    else order = [plan, prog, dl];
+    var html = titleHTML("ima") + insSummaryHTML(d) + insFiguresHTML(d) + '<h2 class="ins-h">くわしく</h2>' + order.join("") + insForYouHTML(d);
     var taiken = S.apps.filter(function (a) { return a.kind === "taiken" && stGroup(a.status) !== "done"; }).sort(function (a, b) { return wish(a) - wish(b) || (a.id < b.id ? -1 : 1); });
     if (taiken.length) html += '<section class="card">' + chHTML("#1E7A34", "person", ["green", "職場体験"]) + taiken.map(prHTML).join("") + "</section>";
-    var plan = sortApps(apply.filter(function (a) { return stGroup(a.status) === "plan"; }));
-    if (plan.length) html += '<section class="card">' + chHTML("#5B6472", "list", ["gray", "応募予定"]) + plan.map(prHTML).join("") + "</section>";
+    if (d.plan.length) html += '<section class="card">' + chHTML("#5B6472", "list", ["gray", "応募予定"]) + d.plan.map(prHTML).join("") + "</section>";
     var kouho = S.jobs.filter(function (j) { return j.applyState === "未応募" && j.listing !== "掲載終了"; });
     if (kouho.length) html += '<section class="card">' + chHTML("#7B3FC6", "star", ["purple", "候補の求人"], ['data-go="kyujin"', "すべて"]) + kouho.slice(0, 3).map(jrHTML).join("") + "</section>";
     if (writable()) html += '<button type="button" class="addbtn" data-new-app>' + ICON.plus + "応募を記録する</button>";
@@ -2802,6 +3090,8 @@ import { firebaseConfig } from "./config.js";
     if ((t = tg.closest("[data-today]"))) { $(t.getAttribute("data-today")).value = today(); return; }
     if ((t = tg.closest("[data-fm-go]"))) { fmGo(Number(t.getAttribute("data-fm-go"))); return; }
     if ((t = tg.closest("[data-fm-reveal]"))) { var op = !t.classList.contains("open"); t.classList.toggle("open", op); t.setAttribute("aria-expanded", String(op)); fmPracFit(); return; }
+    if ((t = tg.closest("[data-fyhide]"))) { fyHide(t.getAttribute("data-fyhide")); render(); return; }
+    if ((t = tg.closest("[data-soonprac]"))) { var spd = findBy(S.shorui, t.getAttribute("data-soonprac")); if (!spd) return; S.fmPractice = true; pracMark(spd.id); openSr({ mode: "view", id: spd.id }, { co: coFam(spd.company) }); openFull(); return; }
     if ((t = tg.closest("[data-soonfull]"))) { var sd = findBy(S.shorui, t.getAttribute("data-soonfull")); openSr({ mode: "view", id: t.getAttribute("data-soonfull") }, sd ? { co: coFam(sd.company) } : null); openFull(); return; }
     if (tg.closest("[data-jbfold]")) { S.jbEndOpen = !S.jbEndOpen; render(); return; }
     if (tg.closest("[data-srfull]")) { openFull(); return; }
@@ -2891,7 +3181,7 @@ import { firebaseConfig } from "./config.js";
   });
   $("fm-close").addEventListener("click", closeFull);
   $("fm-fs").addEventListener("click", fmToggleFs);
-  $("fm-pr").addEventListener("click", function () { S.fmPractice = !S.fmPractice; if (S.fm) { S.fm.b = 0; fmRender(); } });
+  $("fm-pr").addEventListener("click", function () { S.fmPractice = !S.fmPractice; if (S.fmPractice && S.fm) pracMark(S.fm.id); if (S.fm) { S.fm.b = 0; fmRender(); } });
   document.addEventListener("fullscreenchange", function () {
     if (!S.fm) return;
     $("fm-fs").textContent = document.fullscreenElement ? "広げるのをやめる" : "画面全体に広げる";
