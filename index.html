@@ -3604,6 +3604,32 @@ import { firebaseConfig } from "./config.js";
   }
 
 
+  /* ---------- しばらく離れて戻ったら「いま」へ（v18） ---------- */
+  // 閉じずに裏に残したまま30分以上たって戻ったら、いまに戻す（12/20 本人）。
+  // シート（書き換え・求人のくわしい画面など）や全画面のメモを開いているとき、文字を入れているときは戻さない
+  var AWAY_MS = 30 * 60 * 1000;
+  var awayAt = 0;
+  function backFromAway() {
+    if (!awayAt) return;
+    var gone = Date.now() - awayAt;
+    awayAt = 0;
+    if (gone < AWAY_MS) return;
+    if (!$("scrim").hidden || !$("fullmemo").hidden || typingNow()) return;
+    closeMenu();
+    S.sec = null;
+    if (S.view !== "ima") { S.view = "ima"; try { history.replaceState(null, "", "#ima"); } catch (e) { /* ignore */ } }
+    render(); // 日付が変わっていても、いまの中身を新しくする
+    window.scrollTo(0, 0);
+  }
+  function watchAway() {
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") { if (!awayAt) awayAt = Date.now(); }
+      else backFromAway();
+    });
+    window.addEventListener("pagehide", function () { if (!awayAt) awayAt = Date.now(); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) backFromAway(); });
+  }
+
   /* ---------- 新しい版が届いたら、開いている画面も入れ替える ---------- */
   // GitHub に新しい版を上げても、開いたままのタブ（とくにPC）は前の版のままになっていた。
   // 新しい sw.js が働き始めたら読み込み直す。ただし、シートを開いている・文字を入れているあいだは待つ。
@@ -3652,7 +3678,13 @@ import { firebaseConfig } from "./config.js";
   }
 
   function init() {
-    S.view = readHash() || "ima";
+    // 開いたときは、いつも「いま」から（v18。12/20 本人）。アドレスに前に見ていたタブ（#kyujin など）が残っていても使わない。
+    // ただし、新しい版に入れ替えるための読み込み直しのときは、見ていた画面のまま
+    var swapped = false;
+    try { swapped = !!sessionStorage.getItem("shukatsu-updated"); } catch (e) { /* ignore */ }
+    S.view = (swapped && readHash()) || "ima";
+    if (S.view === "ima") { S.sec = null; try { history.replaceState(null, "", "#ima"); } catch (e) { /* ignore */ } }
+    watchAway(); // 新しい版の入れ替え（watchNewVersion）より先に受ける
     render();
     updateNet();
     watchNewVersion();
